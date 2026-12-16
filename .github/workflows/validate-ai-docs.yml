@@ -1,0 +1,16 @@
+name: Validate AI documentation
+on:
+  push:
+    paths: ["ai/**", "AGENTS.md", "AI-INDEX.md", "scripts/validate_ai_docs.py", ".github/workflows/validate-ai-docs.yml"]
+  pull_request:
+    paths: ["ai/**", "AGENTS.md", "AI-INDEX.md", "scripts/validate_ai_docs.py", ".github/workflows/validate-ai-docs.yml"]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python -m pip install PyYAML
+      - run: python scripts/validate_ai_docs.py

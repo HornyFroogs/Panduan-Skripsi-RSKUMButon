@@ -1,0 +1,51 @@
+version: 1
+project:
+  name: "Panduan Skripsi RSK UM Buton"
+  program: "Rekayasa Sistem Komputer"
+  faculty: "Fakultas Teknik"
+  institution: "Universitas Muhammadiyah Buton"
+  language: "id"
+sources:
+  - id: PEDOMAN-RESMI
+    path: "00-pedoman/pedoman.pdf"
+    type: official_guideline
+    authority: highest
+    status: primary_source_not_yet_page_audited
+    use_for: [academic_requirements, document_structure, official_formatting]
+  - id: README
+    path: "README.md"
+    type: project_documentation
+    status: reviewed
+  - id: PANDUAN-LATEX
+    path: "00-panduan/panduan-latex.md"
+    type: usage_guide
+    status: reviewed
+  - id: STYLE-GENERAL
+    path: "00-common/skripsi.sty"
+    type: template_implementation
+    status: reviewed
+  - id: STYLE-CHAPTERS
+    path: "00-common/skripsi-bab.sty"
+    type: template_implementation
+    status: reviewed
+  - id: STYLE-CITATIONS
+    path: "00-common/skripsi-pustaka.sty"
+    type: template_implementation
+    status: indexed
+  - id: PROPOSAL-TEMPLATE
+    path: "02-proposal/proposal.tex"
+    type: editable_template
+    status: indexed
+  - id: SEMINAR-TEMPLATE
+    path: "03-seminar-hasil/seminar-hasil.tex"
+    type: editable_template
+    status: indexed
+  - id: SKRIPSI-TEMPLATE
+    path: "04-skripsi/skripsi.tex"
+    type: editable_template
+    status: indexed
+  - id: EXAMPLES
+    path: "00-contoh/"
+    type: illustrative_examples
+    authority: example_only
+    status: indexed

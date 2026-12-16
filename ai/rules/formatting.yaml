@@ -1,0 +1,32 @@
+version: 1
+rules:
+  - id: FMT-PAPER-001
+    topic: paper_size
+    requirement: A4
+    status: documented_in_readme_and_template
+    sources: ["README.md", "00-common/skripsi-bab.sty"]
+  - id: FMT-MARGIN-001
+    topic: margins
+    requirement: {left_cm: 4, top_cm: 4, right_cm: 3, bottom_cm: 3}
+    status: documented_in_readme_and_template
+    sources: ["README.md", "00-common/skripsi-bab.sty"]
+  - id: FMT-FONT-001
+    topic: main_font
+    requirement: {preferred: "Times New Roman", size_pt: 12, fallback: "TeX Gyre Termes"}
+    status: documented_in_readme_and_template
+    sources: ["README.md", "00-common/skripsi.sty"]
+  - id: FMT-SPACING-001
+    topic: line_spacing
+    requirement: {word_description: "1.5", latex_setstretch: 1.43}
+    status: implementation_value_documented
+    sources: ["README.md", "00-common/skripsi-bab.sty"]
+  - id: FMT-INDENT-001
+    topic: paragraph_indent
+    requirement: {readme_cm: 1, latex_style_cm: 1, latex_guide_cm: 1.27}
+    status: needs_reconciliation
+    sources: ["README.md", "00-common/skripsi-bab.sty", "00-panduan/panduan-latex.md"]
+  - id: FMT-CITATION-001
+    topic: citation_style
+    requirement: {style: APA, edition: 7, processor: Biber}
+    status: documented_in_guide
+    sources: ["00-panduan/panduan-latex.md", "00-common/skripsi-pustaka.sty"]

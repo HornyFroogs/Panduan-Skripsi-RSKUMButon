@@ -77,3 +77,28 @@ menu.sh            menu pembuat PDF
 - **Mengganti nama dosen?** Jalankan `./menu.sh peran`, atau edit `00-common/peran.tex`. Daftar dosen ada di `00-common/dosen.tex`.
 - **Apakah data pada contoh asli?** Tidak. Nama, NPM, angka hasil, dan peran dosen di `00-contoh/` fiktif dan hanya memperagakan format.
 - **Bab IV Pedoman** (tata cara pengajuan, bimbingan, seminar, ujian) bersifat umum; ikuti ketentuan terbaru Program Studi.
+
+
+## Panduan untuk AI
+
+Repositori ini menyediakan lapisan dokumentasi terstruktur agar asisten AI dapat memahami sumber, aturan, template, dan alur kerja.
+
+- Mulai dari [Indeks AI](AI-INDEX.md).
+- Baca [instruksi agen](AGENTS.md) sebelum mengubah berkas.
+- Periksa [prioritas sumber](ai/SOURCE-OF-TRUTH.md) untuk menyelesaikan konflik.
+- Gunakan [indeks sumber](ai/SOURCE-INDEX.yaml) untuk menemukan dokumen primer.
+- Lihat [panduan bab](ai/CHAPTER-GUIDE.md), [format dokumen](ai/FORMATTING.md), dan [daftar periksa](ai/CHECKLIST.md).
+
+Ringkasan AI bukan pengganti pedoman resmi. Nomor halaman dan ketentuan wajib harus diverifikasi langsung pada 00-pedoman/pedoman.pdf.
+
+## Dukungan AI
+
+Repositori ini menyediakan lapisan dokumentasi agar asisten AI dapat memahami sumber, tahap dokumen, dan pengaturan template secara lebih konsisten.
+
+- Mulai dari [AI-INDEX.md](AI-INDEX.md) untuk peta pengetahuan.
+- Ikuti instruksi agen pada [AGENTS.md](AGENTS.md).
+- Baca [ai/SOURCE-OF-TRUTH.md](ai/SOURCE-OF-TRUTH.md) sebelum menyimpulkan ketentuan resmi.
+- Gunakan [ai/CHAPTER-GUIDE.md](ai/CHAPTER-GUIDE.md), [ai/FORMATTING.md](ai/FORMATTING.md), dan prompt di [ai/prompts/](ai/prompts/).
+- Aturan terstruktur tersedia pada [ai/rules/](ai/rules/).
+
+Dokumentasi AI adalah indeks/ringkasan, bukan pedoman resmi baru. Periksa pedoman PDF dan sumber template untuk setiap klaim penting.

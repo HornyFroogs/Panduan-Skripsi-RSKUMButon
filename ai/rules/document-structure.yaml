@@ -1,0 +1,22 @@
+version: 1
+documents:
+  - id: DOC-PROPOSAL
+    stage: proposal
+    main_file: "02-proposal/proposal.tex"
+    chapters: ["Bab I", "Bab II", "Bab III"]
+    status: template_documented
+  - id: DOC-SEMINAR
+    stage: seminar_hasil
+    main_file: "03-seminar-hasil/seminar-hasil.tex"
+    chapters: ["Bab I", "Bab II", "Bab III", "Bab IV", "Bab V"]
+    status: template_documented
+  - id: DOC-SKRIPSI
+    stage: skripsi
+    main_file: "04-skripsi/skripsi.tex"
+    chapters: ["Bab I", "Bab II", "Bab III", "Bab IV", "Bab V"]
+    status: template_documented
+audit_principles:
+  - "Official guideline determines mandatory subsection structure."
+  - "Examples are illustrative, not authoritative."
+  - "Do not invent mandatory hypotheses or subsections."
+  - "Check consistency from research questions through conclusions."

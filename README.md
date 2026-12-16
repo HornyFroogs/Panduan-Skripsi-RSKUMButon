@@ -77,3 +77,16 @@ menu.sh            menu pembuat PDF
 - **Mengganti nama dosen?** Jalankan `./menu.sh peran`, atau edit `00-common/peran.tex`. Daftar dosen ada di `00-common/dosen.tex`.
 - **Apakah data pada contoh asli?** Tidak. Nama, NPM, angka hasil, dan peran dosen di `00-contoh/` fiktif dan hanya memperagakan format.
 - **Bab IV Pedoman** (tata cara pengajuan, bimbingan, seminar, ujian) bersifat umum; ikuti ketentuan terbaru Program Studi.
+
+
+## Panduan untuk AI
+
+Repositori ini menyediakan lapisan dokumentasi terstruktur agar asisten AI dapat memahami sumber, aturan, template, dan alur kerja.
+
+- Mulai dari [Indeks AI](AI-INDEX.md).
+- Baca [instruksi agen](AGENTS.md) sebelum mengubah berkas.
+- Periksa [prioritas sumber](ai/SOURCE-OF-TRUTH.md) untuk menyelesaikan konflik.
+- Gunakan [indeks sumber](ai/SOURCE-INDEX.yaml) untuk menemukan dokumen primer.
+- Lihat [panduan bab](ai/CHAPTER-GUIDE.md), [format dokumen](ai/FORMATTING.md), dan [daftar periksa](ai/CHECKLIST.md).
+
+Ringkasan AI bukan pengganti pedoman resmi. Nomor halaman dan ketentuan wajib harus diverifikasi langsung pada 00-pedoman/pedoman.pdf.

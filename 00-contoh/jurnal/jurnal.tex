@@ -1,0 +1,155 @@
+% =====================================================================
+%  CONTOH TERISI -- ARTIKEL JURNAL FORMAT IEEE (data fiktif untuk memperagakan format)
+%  Diringkas dari contoh skripsi (00-contoh/skripsi): topik, metode, dan hasil yang sama.
+%  Program Studi Rekayasa Sistem Komputer, Fakultas Teknik, UM Buton
+%  Kompilasi PDF : xelatex (lihat menu.sh). Tidak ada versi Word (dua kolom IEEE).
+%  Seluruh isi artikel ada di berkas ini (tidak dipisah per bab).
+% =====================================================================
+\documentclass[10pt,journal,a4paper]{IEEEtran}
+\usepackage{jurnal}
+
+% ---------- Data dosen & peran (00-common/dosen.tex, 00-common/peran.tex) ----------
+\input{../../00-common/dosen}
+\input{../../00-common/peran}
+% Peran dosen pada CONTOH ini hanya ilustrasi (tidak mengubah 00-common/peran.tex)
+\renewcommand{\PembimbingI}{\dsnAwaluddin}
+\renewcommand{\PembimbingII}{\dsnDarmawan}
+
+\begin{document}
+
+\title{Analisis Kinerja Algoritma Penjadwalan Paket pada Jaringan LTE Menggunakan Simulator ns-3}
+
+% Tiga kolom penulis: mahasiswa, Pembimbing I, Pembimbing II (nama pembimbing dari peran.tex)
+\author{\tigapenulis
+{\kolompenulis{La Ode Contoh Pratama}{contoh@mahasiswa.example}}
+{\kolompenulis{\PembimbingI}{pembimbing@contoh.ac.id}}
+{\kolompenulis{\PembimbingII}{pembimbing@contoh.ac.id}}}
+
+\maketitle
+
+\begin{abstract}
+Jaringan \textit{Long Term Evolution} (LTE) membagi sumber daya radio kepada pengguna melalui penjadwal paket, sehingga pemilihan algoritma penjadwalan memengaruhi \textit{throughput} dan keadilan layanan. Penelitian ini mengukur \textit{throughput} total dan indeks \textit{fairness} Jain pada algoritma \textit{Round Robin} (RR), \textit{Proportional Fair} (PF), dan Max C/I, serta menentukan algoritma dengan kompromi terbaik. Simulasi dilakukan dengan ns-3 pada satu sel LTE berlebar pita 20 MHz dengan 10 sampai 50 pengguna bergerak acak; setiap skenario diulang 10 kali. Max C/I menghasilkan \textit{throughput} tertinggi (40,7 Mbps pada 50 pengguna), diikuti PF (36,8 Mbps) dan RR (33,4 Mbps), sedangkan indeks \textit{fairness} tertinggi dicapai RR (0,90), diikuti PF (0,83) dan Max C/I (0,28). PF memberikan kompromi terbaik karena \textit{throughput}-nya hanya 9,6\% di bawah Max C/I dengan \textit{fairness} yang jauh lebih tinggi.
+\end{abstract}
+
+\begin{IEEEkeywords}
+\textit{throughput}, \textit{fairness}, penjadwalan paket, LTE, ns-3.
+\end{IEEEkeywords}
+
+% I. Pendahuluan
+\section{Pendahuluan}
+\IEEEPARstart{P}{erkembangan} layanan data seluler, seperti video bergerak, konferensi daring, dan komputasi awan, meningkatkan kebutuhan kapasitas dan mutu layanan jaringan akses radio. Jaringan \textit{Long Term Evolution} (LTE) banyak digunakan karena menyediakan laju data tinggi dan latensi rendah \cite{ghosh2010,dahlman2011}.
+
+Pada sisi \textit{downlink} LTE, sumber daya radio dibagi menjadi \textit{resource block} (RB) yang dialokasikan kepada pengguna oleh penjadwal paket di eNodeB pada setiap interval transmisi 1 milidetik \cite{dahlman2011}. Pemilihan algoritma penjadwalan menentukan pembagian RB sehingga berpengaruh langsung terhadap \textit{throughput} dan keadilan layanan antarpengguna \cite{capozzi2013}.
+
+Berbagai algoritma telah diusulkan, antara lain \textit{Round Robin} (RR), \textit{Proportional Fair} (PF), dan \textit{Maximum Carrier-to-Interference} (Max C/I). Setiap algoritma memiliki karakteristik berbeda \cite{andrews2007,alqahtani2013}, dan kebutuhan penjadwalan juga berbeda pada penerapan tertentu, misalnya jaringan listrik cerdas yang menuntut penjadwalan waktu nyata \cite{xu2012}. Namun, kinerja setiap algoritma sangat bergantung pada jumlah pengguna dan kondisi kanal, sehingga diperlukan perbandingan kuantitatif pada skenario yang sama dan terkendali.
+
+Penelitian ini membandingkan kinerja RR, PF, dan Max C/I pada jaringan LTE dengan 10 sampai 50 pengguna menggunakan simulator ns-3 \cite{ns3}. Kontribusi tulisan ini adalah (1) pengukuran \textit{throughput} total dan indeks \textit{fairness} Jain ketiga algoritma pada variasi jumlah pengguna, serta (2) penentuan algoritma dengan kompromi terbaik di antara keduanya.
+
+% II. Metode Penelitian
+\section{Metode Penelitian}
+
+\subsection{Algoritma Penjadwalan}
+Algoritma RR mengalokasikan sumber daya secara bergiliran tanpa memperhatikan kondisi kanal. Algoritma Max C/I selalu memilih pengguna dengan kanal terbaik sehingga memaksimalkan \textit{throughput}, tetapi pengguna dengan kanal buruk dapat jarang terlayani. Algoritma PF memilih pengguna dengan metrik prioritas \cite{capozzi2013}
+\begin{equation}
+m_{i}(t)=\frac{r_{i}(t)}{R_{i}(t)},
+\label{eq:pf}
+\end{equation}
+dengan $r_{i}(t)$ laju data sesaat yang dapat dicapai pengguna ke-$i$ dan $R_{i}(t)$ rata-rata \textit{throughput}-nya.
+
+\subsection{Metrik Kinerja}
+\textit{Throughput} adalah jumlah data yang diterima pengguna per satuan waktu (Mbps). Keadilan antarpengguna diukur dengan indeks \textit{fairness} Jain \cite{jain1991}
+\begin{equation}
+J=\frac{\left(\sum_{i=1}^{n}x_{i}\right)^{2}}{n\sum_{i=1}^{n}x_{i}^{2}},
+\label{eq:jain}
+\end{equation}
+dengan $x_{i}$ \textit{throughput} pengguna ke-$i$ dan $n$ jumlah pengguna. Nilai $J$ berkisar dari $1/n$ (paling tidak adil) sampai 1 (paling adil).
+
+\subsection{Skenario Simulasi}
+Simulasi memakai ns-3 versi 3.40 \cite{ns3} pada satu eNodeB di pusat sel berradius 500 m dengan pengguna yang tersebar dan bergerak acak (Gambar~\ref{fig:topologi}). Parameter simulasi ditunjukkan pada Tabel~\ref{tab:parameter}. Setiap kombinasi algoritma dan jumlah pengguna diulang 10 kali dengan \textit{seed} berbeda, lalu dirata-ratakan.
+
+\gambarkolomlebar{0.8}{../gambar/topologi.png}{Topologi simulasi satu sel LTE.}{fig:topologi}
+
+\begin{table}[!t]
+\caption{Parameter Simulasi}
+\label{tab:parameter}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Nilai \\
+\midrule
+Lebar pita \textit{downlink} & 20 MHz (100 RB) \\
+Radius sel & 500 m \\
+Jumlah pengguna & 10, 20, 30, 40, 50 \\
+Mobilitas & \textit{Random walk}, 3 km/jam \\
+Model propagasi & Friis \\
+Trafik & UDP, 1.024 byte, 1 Mbps/UE \\
+Penjadwal & RR, PF, Max C/I \\
+Durasi dan pengulangan & 60 detik; 10 kali \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% III. Hasil dan Pembahasan
+\section{Hasil dan Pembahasan}
+
+\subsection{\textit{Throughput}}
+Tabel~\ref{tab:throughput} menyajikan \textit{throughput} total jaringan. Pada semua jumlah pengguna, Max C/I tertinggi, diikuti PF, dan RR terendah. Pada 50 pengguna, PF 10,2\% dan Max C/I 21,9\% lebih tinggi daripada RR. \textit{Throughput} meningkat seiring bertambahnya pengguna karena penjadwal memiliki lebih banyak pilihan pengguna dengan kanal baik, tetapi kenaikannya melandai (Gambar~\ref{fig:throughput}).
+
+\begin{table}[!t]
+\caption{\textit{Throughput} Total Jaringan (Mbps)}
+\label{tab:throughput}
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Pengguna & RR & PF & Max C/I \\
+\midrule
+10 & 28,4 & 30,1 & 32,8 \\
+20 & 31,2 & 34,0 & 37,5 \\
+30 & 32,5 & 35,6 & 39,4 \\
+40 & 33,1 & 36,4 & 40,2 \\
+50 & 33,4 & 36,8 & 40,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\gambarkolom{../gambar/grafik-throughput.png}{\textit{Throughput} total terhadap jumlah pengguna.}{fig:throughput}
+
+\subsection{\textit{Fairness}}
+Tabel~\ref{tab:fairness} menyajikan indeks \textit{fairness} Jain. RR tertinggi (0,90--0,93), PF di tengah (0,83--0,88), dan Max C/I terendah serta menurun tajam dari 0,52 menjadi 0,28 ketika pengguna bertambah (Gambar~\ref{fig:fairness}).
+
+\begin{table}[!t]
+\caption{Indeks \textit{Fairness} Jain}
+\label{tab:fairness}
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Pengguna & RR & PF & Max C/I \\
+\midrule
+10 & 0,93 & 0,88 & 0,52 \\
+20 & 0,92 & 0,86 & 0,41 \\
+30 & 0,91 & 0,85 & 0,35 \\
+40 & 0,91 & 0,84 & 0,31 \\
+50 & 0,90 & 0,83 & 0,28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\gambarkolom{../gambar/grafik-fairness.png}{Indeks \textit{fairness} terhadap jumlah pengguna.}{fig:fairness}
+
+\subsection{Pembahasan}
+Hasil menunjukkan adanya \textit{trade-off} antara \textit{throughput} dan \textit{fairness}. Max C/I menghasilkan \textit{throughput} tertinggi karena sumber daya selalu diberikan kepada pengguna dengan kanal terbaik, tetapi pengguna di tepi sel jarang terlayani. RR membagi sumber daya merata sehingga adil, tetapi mengabaikan kondisi kanal sehingga \textit{throughput}-nya terendah.
+
+PF memberikan kompromi: pada 50 pengguna, \textit{throughput} PF hanya 9,6\% di bawah Max C/I, sedangkan \textit{fairness}-nya (0,83) jauh di atas Max C/I (0,28) dan hanya 0,07 di bawah RR. Kecenderungan ini sesuai dengan literatur bahwa Max C/I memaksimalkan efisiensi dengan mengorbankan keadilan, sedangkan PF menyeimbangkan keduanya \cite{capozzi2013,andrews2007}. Perbandingan skema penjadwalan LTE pada penelitian lain juga melaporkan perbedaan kinerja antaralgoritma \cite{alqahtani2013}.
+
+Keterbatasan penelitian ini adalah simulasi hanya mencakup satu sel dengan trafik UDP konstan, sehingga belum menggambarkan jaringan nyata dengan banyak sel dan beragam jenis trafik.
+
+% IV. Kesimpulan
+\section{Kesimpulan}
+Hasil simulasi menunjukkan bahwa Max C/I menghasilkan \textit{throughput} tertinggi (40,7 Mbps pada 50 pengguna), diikuti PF (36,8 Mbps) dan RR (33,4 Mbps), sedangkan indeks \textit{fairness} tertinggi dicapai RR (0,90), diikuti PF (0,83) dan Max C/I (0,28). PF memberikan kompromi terbaik karena \textit{throughput}-nya mendekati Max C/I dengan keadilan yang mendekati RR. Penelitian selanjutnya disarankan menambah jumlah sel dan interferensi antarsel, menggunakan beragam jenis trafik dengan metrik \textit{delay} dan \textit{packet loss}, serta memvalidasi hasil pada perangkat nyata.
+
+\section*{Ucapan Terima Kasih}
+Penulis mengucapkan terima kasih kepada Laboratorium Jaringan Komputer, Program Studi Rekayasa Sistem Komputer, Universitas Muhammadiyah Buton, atas dukungan fasilitas penelitian. \textit{(Seluruh data pada contoh ini fiktif.)}
+
+\printbibliography[title={Daftar Pustaka}]
+
+\end{document}

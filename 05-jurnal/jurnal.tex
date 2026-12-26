@@ -1,0 +1,115 @@
+% =====================================================================
+%  TEMPLATE ARTIKEL JURNAL -- FORMAT IEEE, BAHASA INDONESIA
+%  Dibuat dari skripsi: ringkas isi skripsi menjadi artikel dua kolom (sekitar 4--8 halaman).
+%  Program Studi Rekayasa Sistem Komputer, Fakultas Teknik, UM Buton
+%  Kompilasi PDF : xelatex (lihat menu.sh). Tidak ada versi Word (dua kolom IEEE).
+%  Kelas IEEEtran; sitasi bernomor [1] dan daftar pustaka IEEE dibuat otomatis dari pustaka.bib di folder ini (terpisah dari skripsi).
+%  Seluruh isi artikel ada di berkas ini (tidak dipisah per bab).
+% =====================================================================
+\documentclass[10pt,journal,a4paper]{IEEEtran}
+\usepackage{jurnal}
+
+% ---------- Data dosen & peran (00-common/dosen.tex, 00-common/peran.tex) ----------
+% Pembimbing otomatis menjadi penulis kedua dan ketiga; atur lewat ./menu.sh peran
+\input{../00-common/dosen}
+\input{../00-common/peran}
+
+\begin{document}
+
+\title{Judul Artikel dalam Bahasa Indonesia, Ringkas dan Informatif (Maksimal 15 Kata)}
+
+% Tiga kolom penulis: mahasiswa, Pembimbing I, Pembimbing II (nama pembimbing dari peran.tex)
+\author{\tigapenulis
+{\kolompenulis{Nama Mahasiswa}{alamat.surel@contoh.ac.id}}
+{\kolompenulis{\PembimbingI}{alamat.surel@contoh.ac.id}}
+{\kolompenulis{\PembimbingII}{alamat.surel@contoh.ac.id}}}
+
+\maketitle
+
+\begin{abstract}
+Abstrak ditulis dalam satu paragraf (150--250 kata) tanpa rujukan, tabel, atau persamaan. Isinya berurutan: latar belakang singkat, tujuan penelitian, metode, hasil utama dengan angka, dan kesimpulan. Ambil dari abstrak skripsi lalu ringkas. Istilah asing ditulis miring, misalnya \textit{throughput}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+kata kunci pertama, kata kunci kedua, kata kunci ketiga, kata kunci keempat.
+\end{IEEEkeywords}
+
+% I. Pendahuluan  (dari Bab I skripsi: latar belakang, masalah, tujuan; tanpa subbagian)
+\section{Pendahuluan}
+\IEEEPARstart{P}{aragraf} pertama menyampaikan latar belakang dan pentingnya topik, dengan data pendukung dan rujukan bernomor, misalnya \cite{capozzi2013}. Ringkas Latar Belakang skripsi menjadi dua sampai tiga paragraf. Rujukan ditulis dengan perintah \verb|\cite{kunci}| (satu sumber) atau \verb|\cite{kunci1,kunci2}| (beberapa sumber), dan akan tampil sebagai [1] atau [1], [2].
+
+Paragraf berikutnya memaparkan penelitian terdahulu yang paling relevan dan celah yang belum terjawab \cite{andrews2007,xu2012}. Bagian ini menggantikan Bab II skripsi; cukup sebutkan sumber yang benar-benar mendukung argumen.
+
+Paragraf terakhir menyatakan tujuan penelitian dan kontribusi tulisan, misalnya: Penelitian ini bertujuan ..., dan kontribusi tulisan ini adalah (1) ... serta (2) .... Sistematika tulisan tidak perlu diuraikan; langsung lanjutkan ke bagian metode.
+
+% II. Metode Penelitian  (dari Bab III skripsi, hanya yang perlu agar penelitian dapat diulang)
+\section{Metode Penelitian}
+
+\subsection{Dasar Teori Singkat}
+Uraikan hanya teori yang dipakai langsung pada penelitian. Persamaan diberi nomor dan dirujuk dengan Persamaan~(\ref{eq:contoh}):
+\begin{equation}
+y = ax + b,
+\label{eq:contoh}
+\end{equation}
+dengan $y$ keluaran, $x$ masukan, $a$ gradien, dan $b$ konstanta. Setiap simbol dijelaskan setelah persamaan.
+
+\subsection{Perancangan dan Skenario}
+Jelaskan rancangan sistem atau skenario pengujian beserta parameternya. Gambar dan tabel diletakkan di dekat teks yang merujuknya dan harus dirujuk di dalam teks. Parameter yang banyak sebaiknya dirangkum dalam tabel seperti Tabel~\ref{tab:parameter}.
+
+\begin{table}[!t]
+\caption{Contoh Tabel Parameter}
+\label{tab:parameter}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Nilai \\
+\midrule
+Parameter pertama & nilai pertama \\
+Parameter kedua & nilai kedua \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gambar selebar satu kolom dimasukkan dengan perintah di bawah ini (ganti nama berkas, keterangan, dan label). Keterangan gambar ada di bawah gambar, keterangan tabel di atas tabel, tanpa titik di akhir bila berupa frasa.
+
+\gambarkolomlebar{0.8}{../00-gambar/contoh-sistem.png}{Contoh gambar selebar satu kolom.}{fig:contoh}
+
+\subsection{Variabel dan Analisis Data}
+Sebutkan variabel yang diukur, jumlah pengulangan, dan cara mengolah data (rata-rata, galat, uji statistik).
+
+% III. Hasil dan Pembahasan  (dari Bab IV skripsi: hanya hasil utama)
+\section{Hasil dan Pembahasan}
+
+\subsection{Hasil}
+Sajikan hasil utama dalam tabel atau grafik, lalu uraikan kecenderungannya dengan angka. Tabel~\ref{tab:hasil} dan Gambar~\ref{fig:contoh} dirujuk dari teks. Pilih salah satu bentuk (tabel atau grafik) bila datanya sama.
+
+\begin{table}[!t]
+\caption{Contoh Tabel Hasil}
+\label{tab:hasil}
+\centering
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Perlakuan & Percobaan 1 & Percobaan 2 \\
+\midrule
+A & 0,00 & 0,00 \\
+B & 0,00 & 0,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Angka desimal memakai koma (0,25) dan pemisah ribuan memakai titik (1.024). Satuan ditulis setelah angka dengan spasi, misalnya 40,7 Mbps.
+
+\subsection{Pembahasan}
+Bahas arti hasil, bandingkan dengan penelitian lain \cite{alqahtani2013}, jelaskan penyebab, dan sebutkan keterbatasan penelitian. Jangan mengulang angka yang sudah ada di tabel.
+
+% IV. Kesimpulan  (dari Bab V skripsi, satu paragraf)
+\section{Kesimpulan}
+Kesimpulan ditulis dalam satu paragraf yang menjawab tujuan penelitian dengan angka utama, tanpa rujukan dan tanpa informasi baru. Tutup dengan satu atau dua kalimat saran untuk penelitian selanjutnya.
+
+% Ucapan terima kasih (opsional; hapus bila tidak ada)
+\section*{Ucapan Terima Kasih}
+Ucapan terima kasih singkat kepada pihak yang mendukung penelitian (lembaga, laboratorium, pemberi dana).
+
+\printbibliography[title={Daftar Pustaka}]
+
+\end{document}

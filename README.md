@@ -18,15 +18,15 @@ Repositori ini berisi pedoman penulisan, formulir, template tiap tahap skripsi, 
 
 ## Pratinjau
 
-| Formulir judul | Proposal | Seminar hasil | Skripsi |
-| :---: | :---: | :---: | :---: |
-| [<img src="00-gambar/pratinjau/formulir.png" alt="Halaman pertama formulir pengajuan judul" width="160">](00-output/formulir.pdf) | [<img src="00-gambar/pratinjau/proposal.png" alt="Halaman jadwal penelitian pada contoh proposal" width="160">](00-contoh/output/proposal.pdf) | [<img src="00-gambar/pratinjau/seminar-hasil.png" alt="Halaman hasil dengan tabel dan grafik pada contoh seminar hasil" width="160">](00-contoh/output/seminar-hasil.pdf) | [<img src="00-gambar/pratinjau/skripsi.png" alt="Sampul contoh skripsi" width="160">](00-contoh/output/skripsi.pdf) |
+| Formulir judul | Proposal | Seminar hasil | Skripsi | Artikel jurnal |
+| :---: | :---: | :---: | :---: | :---: |
+| [<img src="00-gambar/pratinjau/formulir.png" alt="Halaman pertama formulir pengajuan judul" width="160">](00-output/formulir.pdf) | [<img src="00-gambar/pratinjau/proposal.png" alt="Halaman jadwal penelitian pada contoh proposal" width="160">](00-contoh/output/proposal.pdf) | [<img src="00-gambar/pratinjau/seminar-hasil.png" alt="Halaman hasil dengan tabel dan grafik pada contoh seminar hasil" width="160">](00-contoh/output/seminar-hasil.pdf) | [<img src="00-gambar/pratinjau/skripsi.png" alt="Sampul contoh skripsi" width="160">](00-contoh/output/skripsi.pdf) | [<img src="00-gambar/pratinjau/jurnal.png" alt="Halaman pertama contoh artikel jurnal dua kolom" width="160">](00-contoh/output/jurnal.pdf) |
 
 Klik gambar untuk membuka PDF-nya. Nama, NPM, angka hasil, dan peran dosen pada contoh adalah **data fiktif**.
 
 ## Dokumen
 
-Folder `01` sampai `04` mengikuti urutan pengerjaan skripsi.
+Folder `01` sampai `05` mengikuti urutan pengerjaan skripsi.
 
 | Tahap | Dokumen | Template | Contoh terisi | Sumber |
 | :---: | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ Folder `01` sampai `04` mengikuti urutan pengerjaan skripsi.
 | 2 | Proposal Skripsi | [PDF](00-output/proposal.pdf) · [Word](00-output/proposal.docx) | [PDF](00-contoh/output/proposal.pdf) · [Word](00-contoh/output/proposal.docx) | [`02-proposal/`](02-proposal/) |
 | 3 | Seminar Hasil | [PDF](00-output/seminar-hasil.pdf) · [Word](00-output/seminar-hasil.docx) | [PDF](00-contoh/output/seminar-hasil.pdf) · [Word](00-contoh/output/seminar-hasil.docx) | [`03-seminar-hasil/`](03-seminar-hasil/) |
 | 4 | Skripsi | [PDF](00-output/skripsi.pdf) · [Word](00-output/skripsi.docx) | [PDF](00-contoh/output/skripsi.pdf) · [Word](00-contoh/output/skripsi.docx) | [`04-skripsi/`](04-skripsi/) |
+| 5 | Artikel Jurnal (IEEE) | [PDF](00-output/jurnal.pdf) | [PDF](00-contoh/output/jurnal.pdf) | [`05-jurnal/`](05-jurnal/) |
 
 Bacaan pendukung:
 
@@ -49,6 +50,7 @@ Bacaan pendukung:
 | Proposal | Sampul, lembar persetujuan, abstrak, daftar isi, Bab I–III (termasuk jadwal), daftar pustaka |
 | Seminar hasil | Sampul, lembar persetujuan, abstrak, daftar isi/tabel/gambar/lampiran, Bab I–V, daftar pustaka, lampiran |
 | Skripsi | Isi seminar hasil, ditambah halaman pengesahan, pernyataan keaslian, dan kata pengantar |
+| Artikel jurnal | Ringkasan skripsi dalam dua kolom: abstrak, Pendahuluan, Metode, Hasil dan Pembahasan, Kesimpulan, daftar pustaka |
 
 </details>
 
@@ -151,9 +153,11 @@ Lalu panggil dengan kuncinya:
 | `\parencite{ghosh2010}` | (Ghosh et al., 2010) |
 | `\textcite{andrews2007}` | Andrews (2007) |
 | `\parencite[15]{ghosh2010}` | (Ghosh et al., 2010, hlm. 15) |
+| `\cite{capozzi2013}` (khusus jurnal) | [1] |
 
 - Daftar pustaka tersusun otomatis dari sumber yang dikutip.
 - Hapus baris `\nocite{...}` di berkas daftar pustaka template. Baris itu hanya menampilkan contoh.
+- Artikel jurnal memakai daftar sumber sendiri di [`05-jurnal/pustaka.bib`](05-jurnal/pustaka.bib).
 
 ### 5. Buat PDF
 
@@ -176,7 +180,7 @@ Saat membuka berkas Word, pilih **Yes/Ya** ketika diminta memperbarui *field* ag
 
 | Aksi | Fungsi |
 | --- | --- |
-| `pdf` | Membuat PDF |
+| `pdf` | Membuat PDF (artikel jurnal hanya tersedia sebagai PDF) |
 | `buka` | Membuka hasil yang sudah dibuat |
 | `peran` | Mengatur peran dosen (pembimbing, penguji, dan lainnya) |
 | `dosen` | Mengubah NIDN/NUPTK atau menambah dosen |
@@ -185,10 +189,10 @@ Saat membuka berkas Word, pilih **Yes/Ya** ketika diminta memperbarui *field* ag
 
 | Pilihan dokumen | Cakupan | Folder hasil |
 | --- | --- | --- |
-| `formulir`, `proposal`, `seminar-hasil`, `skripsi` | Satu dokumen | `00-output/` |
-| `semua` (bawaan) | Keempat dokumen di atas | `00-output/` |
-| `contoh-proposal`, `contoh-hasil`, `contoh-skripsi` | Satu contoh | `00-contoh/output/` |
-| `contoh` | Ketiga contoh | `00-contoh/output/` |
+| `formulir`, `proposal`, `seminar-hasil`, `skripsi`, `jurnal` | Satu dokumen | `00-output/` |
+| `semua` (bawaan) | Kelima dokumen di atas | `00-output/` |
+| `contoh-proposal`, `contoh-hasil`, `contoh-skripsi`, `contoh-jurnal` | Satu contoh | `00-contoh/output/` |
+| `contoh` | Keempat contoh | `00-contoh/output/` |
 
 ```bash
 ./menu.sh pdf skripsi       # satu dokumen
@@ -233,7 +237,7 @@ Semua aturan ini sudah tertanam di template. Penjelasan lengkapnya ada di [Pedom
 | Abstrak sampai daftar lampiran | Romawi kecil, tengah bawah |
 | Bab I sampai lampiran | Arab; tengah bawah di awal bab, kanan atas di halaman berikutnya |
 
-**Pengecualian:** formulir memakai Arial 12 dengan margin sendiri.
+**Pengecualian:** formulir memakai Arial 12 dengan margin sendiri. Artikel jurnal memakai format IEEE: A4, dua kolom, 10 pt, dengan sitasi bernomor.
 
 ## Struktur folder
 
@@ -253,9 +257,10 @@ Panduan-Skripsi-RSKUMButon/
 ├── 01-formulir/          tahap 1
 ├── 02-proposal/          tahap 2
 ├── 03-seminar-hasil/     tahap 3
-└── 04-skripsi/           tahap 4
-    ├── skripsi.tex       berkas utama
-    └── bab/              isi, satu berkas per bagian
+├── 04-skripsi/           tahap 4
+│   ├── skripsi.tex       berkas utama
+│   └── bab/              isi, satu berkas per bagian
+└── 05-jurnal/            tahap 5, satu berkas jurnal.tex
 ```
 
 Awalan `00` menandai folder pendukung.

@@ -1,0 +1,66 @@
+% jurnal.sty -- gaya artikel jurnal format IEEE (dua kolom) berbahasa Indonesia, untuk XeLaTeX.
+% Dipakai bersama kelas IEEEtran:  \documentclass[10pt,journal,a4paper]{IEEEtran}  lalu  \usepackage{jurnal}
+% Sitasi bernomor [1] dan daftar pustaka gaya IEEE dibuat otomatis dari pustaka.bib di folder jurnal (biblatex-ieee + biber).
+% Hanya dipakai LaTeX (tidak ada versi Word untuk artikel dua kolom).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{jurnal}[2026/11/07 Gaya artikel jurnal IEEE berbahasa Indonesia FT UM Buton]
+
+% ---------- Font ----------
+\RequirePackage{fontspec}
+% TeX Gyre Termes (ukuran dan bentuk setara Times) dipilih karena punya huruf kapital kecil untuk judul bagian IEEE
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+
+% ---------- IEEEtran meminta keluarga huruf "ptm" (Times lewat NFSS); di XeLaTeX diarahkan ke font utama di atas ----------
+\DeclareFontFamily{TU}{ptm}{}
+\DeclareFontShape{TU}{ptm}{m}{n}{<->ssub*\rmdefault/m/n}{}
+\DeclareFontShape{TU}{ptm}{m}{it}{<->ssub*\rmdefault/m/it}{}
+\DeclareFontShape{TU}{ptm}{m}{sl}{<->ssub*\rmdefault/m/it}{}
+\DeclareFontShape{TU}{ptm}{m}{sc}{<->ssub*\rmdefault/m/sc}{}
+\DeclareFontShape{TU}{ptm}{bx}{n}{<->ssub*\rmdefault/bx/n}{}
+\DeclareFontShape{TU}{ptm}{bx}{it}{<->ssub*\rmdefault/bx/it}{}
+\DeclareFontShape{TU}{ptm}{bx}{sl}{<->ssub*\rmdefault/bx/it}{}
+\DeclareFontShape{TU}{ptm}{b}{n}{<->ssub*\rmdefault/bx/n}{}
+\DeclareFontShape{TU}{ptm}{b}{it}{<->ssub*\rmdefault/bx/it}{}
+
+% ---------- Bahasa ----------
+\RequirePackage{polyglossia}
+\setmainlanguage{indonesian}
+\renewcommand{\abstractname}{Abstrak}
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}
+
+% ---------- Paket umum ----------
+\RequirePackage{graphicx}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\IfFontExistsTF{texgyretermes-math.otf}{\setmathfont{texgyretermes-math.otf}}{}
+\RequirePackage[protrusion=false]{microtype}
+\RequirePackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=2em   % tanpa pemenggalan kata
+
+% ---------- Sitasi dan daftar pustaka IEEE ----------
+\RequirePackage{csquotes}
+\RequirePackage[style=ieee,backend=biber,sortcites=true,maxbibnames=6,minbibnames=1]{biblatex}
+\addbibresource{pustaka.bib}   % pustaka.bib milik jurnal, ada di folder jurnal.tex (bukan 00-common)
+\DeclareLanguageMapping{indonesian}{indonesian-ieee}   % indonesian-ieee.lbx: teks daftar pustaka berbahasa Indonesia
+\DeclareQuoteAlias{english}{indonesian}   % tanda kutip judul artikel mengikuti gaya Inggris (“...”)
+
+% ---------- Gambar dan tabel ----------
+% Gambar selebar satu kolom:  \gambarkolom{berkas}{keterangan}{label}
+\newcommand{\gambarkolom}[3]{\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{#1}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\gambarkolomlebar}[4]{\begin{figure}[!t]\centering\includegraphics[width=#1\columnwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+
+% ---------- Huruf pertama paragraf pembuka (pengganti \IEEEPARstart yang tidak jalan di XeLaTeX) ----------
+% \IEEEPARstart{P}{erkembangan}  ->  huruf pertama lebih besar, sisa kata kapital kecil
+\renewcommand{\IEEEPARstart}[2]{\noindent{\fontsize{14}{14}\selectfont #1}{\scshape\MakeLowercase{#2}}}
+
+% ---------- Penulis dalam tiga kolom (mode journal IEEEtran menyusun penulis sebaris, jadi dibuat sendiri) ----------
+% \kolompenulis{Nama}{surel}  : satu kolom penulis (nama, afiliasi program studi, surel)
+% \tigapenulis{kolom1}{kolom2}{kolom3} : tiga kolom sama lebar selebar halaman, dipakai di dalam \author{...}
+\newcommand{\kolompenulis}[2]{\parbox[t]{0.3\textwidth}{\centering
+  \parbox[t][2.4\baselineskip][c]{\linewidth}{\centering\normalsize #1}\par
+  {\footnotesize\itshape Program Studi Rekayasa Sistem Komputer\\Fakultas Teknik\\Universitas Muhammadiyah Buton\\Baubau, Indonesia\\[1pt]\upshape #2}}}
+\newcommand{\tigapenulis}[3]{\begin{tabular*}{\textwidth}{@{}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}#1&#2&#3\end{tabular*}}

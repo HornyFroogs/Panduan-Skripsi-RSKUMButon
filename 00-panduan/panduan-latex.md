@@ -14,29 +14,31 @@ Anda **cukup mengedit berkas `.tex`**. PDF dibuat otomatis lewat menu, tidak per
 
 ## Struktur folder
 
-Folder berawalan `00-` bukan tahapan skripsi; `01` sampai `04` adalah tahapan yang berurutan.
+Folder berawalan `00-` bukan tahapan skripsi; `01` sampai `05` adalah tahapan yang berurutan.
 
 ```
 Panduan-Skripsi-RSKUMButon/
 ├── menu.sh                menu pembuat PDF
 ├── 00-panduan/            panduan ini
 ├── 00-pedoman/            pedoman.pdf (hanya PDF)
-├── 00-contoh/             contoh terisi: proposal, seminar-hasil, skripsi (+ output/)
+├── 00-contoh/             contoh terisi: proposal, seminar-hasil, skripsi, jurnal (+ output/)
 ├── 00-output/             hasil: *.pdf dan *.docx
 ├── 00-common/             gaya dan data bersama (jarang diubah)
 │   ├── skripsi.sty, skripsi-bab.sty   tata letak
 │   ├── skripsi-pustaka.sty            sitasi dan daftar pustaka APA 7
 │   ├── indonesian-apa.lbx             istilah APA bahasa Indonesia
-│   ├── pustaka.bib                    daftar sumber (dipakai semua dokumen)
+│   ├── jurnal.sty, indonesian-ieee.lbx   gaya artikel jurnal IEEE dan istilahnya
+│   ├── pustaka.bib                    daftar sumber (proposal, seminar hasil, skripsi)
 │   ├── dosen.tex                      daftar dosen
 │   └── peran.tex                      pembimbing, penguji, dan seterusnya
 ├── 00-gambar/             logo dan gambar
 ├── 01-formulir/           tahap 1: formulir pengajuan judul (formulir.tex)
 ├── 02-proposal/           tahap 2: proposal (proposal.tex, bab/)
 ├── 03-seminar-hasil/      tahap 3: seminar hasil (struktur sama dengan skripsi)
-└── 04-skripsi/            tahap 4: skripsi
-    ├── skripsi.tex        berkas utama (sampul, halaman depan, daftar bab)
-    └── bab/               satu berkas per bab
+├── 04-skripsi/            tahap 4: skripsi
+│   ├── skripsi.tex        berkas utama (sampul, halaman depan, daftar bab)
+│   └── bab/               satu berkas per bab
+└── 05-jurnal/             tahap 5: artikel jurnal IEEE dari skripsi (satu berkas jurnal.tex)
 ```
 
 # 2. Persiapan (sekali saja)
@@ -59,7 +61,7 @@ Font **Times New Roman** dipakai bila tersedia; jika tidak, otomatis diganti *Te
 ## Lewat menu (disarankan)
 
 ```bash
-cd panduan-skripsi
+cd Panduan-Skripsi-RSKUMButon
 ./menu.sh
 ```
 
@@ -74,12 +76,12 @@ Pilih: **1** Buat PDF, lalu pilih dokumen. Hasil ada di folder `00-output/`.
 ./menu.sh bersih             # menghapus berkas sementara
 ```
 
-Nama dokumen: `proposal`, `formulir`, `seminar-hasil`, `skripsi`, atau `semua`.
+Nama dokumen: `proposal`, `formulir`, `seminar-hasil`, `skripsi`, `jurnal`, atau `semua`.
 
 ## Membuat PDF tanpa menu
 
 ```bash
-cd skripsi
+cd 04-skripsi
 TEXINPUTS="../00-common//:" BIBINPUTS="../00-common//:" latexmk -xelatex skripsi.tex
 ```
 
@@ -510,3 +512,41 @@ Berkas `.docx` di `00-output/` (dan `00-contoh/output/`) adalah salinan siap pak
 3. Simpan gambar di `00-gambar/`.
 4. `./menu.sh pdf skripsi` → periksa `00-output/skripsi.pdf`.
 5. Perbaiki di `.tex`, ulangi langkah 4 sampai siap dikumpulkan.
+
+# 14. Artikel jurnal format IEEE (dari skripsi)
+
+Folder `05-jurnal/` berisi template artikel jurnal **format IEEE berbahasa Indonesia** yang dibuat dari skripsi. Hasilnya dua kolom (kelas `IEEEtran`, A4, 10 pt), sekitar 4 sampai 8 halaman. Contoh terisi yang diringkas dari skripsi contoh ada di `00-contoh/jurnal/`.
+
+```bash
+./menu.sh pdf jurnal            # template  -> 00-output/jurnal.pdf
+./menu.sh pdf contoh-jurnal     # contoh    -> 00-contoh/output/jurnal.pdf
+```
+
+Hanya PDF yang tersedia; artikel dua kolom IEEE tidak dikonversi ke Word.
+
+## 14.1 Struktur berkas
+
+| Berkas | Isi |
+|---|---|
+| `05-jurnal/jurnal.tex` | **satu berkas** berisi judul, penulis, abstrak, kata kunci, semua bagian, dan daftar pustaka |
+| `05-jurnal/pustaka.bib` | daftar sumber khusus jurnal (terpisah dari skripsi) |
+| `00-common/jurnal.sty` | font, bahasa, sitasi IEEE, makro gambar |
+| `00-common/indonesian-ieee.lbx` | istilah daftar pustaka berbahasa Indonesia (dan, dalam, hlm., vol., no., Tersedia) |
+
+Bagian artikel (Pendahuluan, Metode Penelitian, Hasil dan Pembahasan, Kesimpulan) berurutan di dalam `jurnal.tex`, masing-masing diringkas dari bab skripsi yang bersesuaian (Pendahuluan dari Bab I dan II, Metode dari Bab III, Hasil dan Pembahasan dari Bab IV, Kesimpulan dari Bab V). Penulis disusun dalam **tiga kolom** (mahasiswa, Pembimbing I, Pembimbing II) dengan makro `\tigapenulis{...}{...}{...}` dan `\kolompenulis{nama}{surel}` di `jurnal.sty`. Nama pembimbing otomatis diambil dari `peran.tex` (atur lewat `./menu.sh peran`); tulis nama mahasiswa dan surel tiap penulis langsung di `jurnal.tex`.
+
+## 14.2 Perbedaan dengan skripsi
+
+- **Sitasi bernomor**: pakai `\cite{kunci}` (hasil: [1]) atau `\cite{kunci1,kunci2}` ([1], [2]); bukan `\parencite` (APA). Sumbernya `pustaka.bib` **milik jurnal sendiri** (`05-jurnal/pustaka.bib`, contoh: `00-contoh/jurnal/pustaka.bib`), terpisah dari `00-common/pustaka.bib` milik skripsi. Salin entri dari pustaka skripsi bila ingin dipakai juga di jurnal.
+- **Daftar pustaka gaya IEEE**: diurutkan menurut kemunculan di teks, bukan abjad, dan dibuat otomatis.
+- **Judul bagian**: `\section{...}` menjadi **I. PENDAHULUAN** (kapital kecil, tengah); `\subsection` menjadi **A. Judul**.
+- **Tabel dan gambar**: keterangan tabel di atas (TABEL I), keterangan gambar di bawah (Gambar 1.), dirujuk dengan `Tabel~\ref{label}` dan `Gambar~\ref{label}`. Tabel memakai `booktabs` (`\toprule`, `\midrule`, `\bottomrule`), tanpa garis tegak.
+- **Gambar selebar kolom**: `\gambarkolom{berkas}{keterangan}{label}`, atau `\gambarkolomlebar{0.8}{berkas}{keterangan}{label}` untuk 80% lebar kolom.
+- **Persamaan**: lingkungan `equation` bernomor (1), dirujuk `Persamaan~(\ref{label})`.
+- **Isi diringkas**: tidak ada bab, daftar isi, atau lampiran; teori dan tinjauan pustaka dipadatkan di Pendahuluan dan Metode.
+
+## 14.3 Catatan teknis
+
+- Dikompilasi dengan XeLaTeX; font utama *TeX Gyre Termes* (setara Times) agar judul bagian bisa berkapital kecil.
+- `\IEEEPARstart` bawaan IEEEtran tidak jalan di XeLaTeX, sehingga `jurnal.sty` menggantinya dengan versi sendiri; pemakaiannya tetap sama.
+- Peringatan `Font shape TU/ptm/... undefined` di awal log dapat diabaikan (IEEEtran meminta font Times lewat NFSS; sudah dialihkan ke font utama).

@@ -1,6 +1,6 @@
 # Contoh dokumen terisi
 
-Folder ini berisi **contoh hasil jadi** dari tiga dokumen: Proposal, Seminar Hasil, dan Skripsi,
+Folder ini berisi **contoh hasil jadi** dari empat dokumen: Proposal, Seminar Hasil, Skripsi, dan Artikel Jurnal IEEE,
 agar tampilan akhirnya dapat dilihat langsung. Topik contoh: *Analisis Kinerja Algoritma Penjadwalan
 Paket pada Jaringan LTE Menggunakan Simulator ns-3*.
 
@@ -16,10 +16,11 @@ Paket pada Jaringan LTE Menggunakan Simulator ns-3*.
 | `proposal/` | Proposal: sampul, persetujuan, abstrak, daftar isi, Bab I–III, jadwal, daftar pustaka |
 | `seminar-hasil/` | Seminar hasil: Bab I–V, daftar pustaka, lampiran |
 | `skripsi/` | Skripsi lengkap: sampul, pengesahan, keaslian, abstrak, kata pengantar, daftar isi/tabel/gambar, Bab I–V, daftar pustaka, lampiran |
+| `jurnal/` | Artikel jurnal format IEEE (dua kolom, bahasa Indonesia, sitasi bernomor) yang diringkas dari skripsi contoh di atas; hanya PDF |
 | `gambar/` | Gambar contoh (diagram alir, topologi, grafik) dan sumbernya `buat-gambar.tex` |
-| `output/` | **PDF dan Word siap lihat** (`proposal`, `seminar-hasil`, `skripsi`) |
+| `output/` | **PDF dan Word siap lihat** (`proposal`, `seminar-hasil`, `skripsi`; `jurnal` hanya PDF) |
 
-Setiap dokumen memakai gaya yang sama dengan templatenya (`../common/`), sehingga bisa dipakai sebagai
+Setiap dokumen memakai gaya yang sama dengan templatenya (`../00-common/`), sehingga bisa dipakai sebagai
 acuan penulisan: sitasi gaya APA di kalimat, tabel dan gambar bernomor per bab, persamaan, daftar pustaka.
 
 ## Membuat ulang
@@ -27,18 +28,18 @@ acuan penulisan: sitasi gaya APA di kalimat, tabel dan gambar bernomor per bab, 
 Dari folder utama:
 
 ```bash
-./menu.sh pdf contoh         # PDF ketiganya  -> 00-contoh/output/
+./menu.sh pdf contoh         # PDF keempatnya -> 00-contoh/output/
 ./menu.sh pdf contoh-skripsi
 ./menu.sh buka contoh
 ```
 
-Atau menu interaktif `./menu.sh`, pilih dokumen nomor 6.
+Atau menu interaktif `./menu.sh`, pilih dokumen nomor 7.
 Pada berkas Word, buka lalu pilih *Ya/Yes* bila diminta memperbarui field agar daftar isi terisi.
 
 ## Mengganti gambar contoh
 
 ```bash
-cd contoh/gambar
+cd 00-contoh/gambar
 xelatex buat-gambar.tex
 pdftoppm -r 250 -png buat-gambar.pdf hasil   # lalu ganti nama sesuai keperluan
 ```

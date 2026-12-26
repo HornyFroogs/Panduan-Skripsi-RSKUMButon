@@ -2,7 +2,7 @@
 # menu.sh -- menu untuk membuat PDF (LaTeX) dari dokumen skripsi. Berkas Word (.docx) siap pakai ada di 00-output/.
 #
 # Pemakaian interaktif :  ./menu.sh
-# Pemakaian langsung   :  ./menu.sh pdf|buka|bersih|cek|peran  [proposal|formulir|seminar-hasil|skripsi|semua|contoh]
+# Pemakaian langsung   :  ./menu.sh pdf|buka|bersih|cek|peran|dosen  [proposal|formulir|seminar-hasil|skripsi|semua|contoh]
 #                         contoh:  ./menu.sh pdf proposal      (dokumen contoh terisi:  ./menu.sh pdf contoh)
 
 set -u
@@ -124,7 +124,8 @@ if [ $# -ge 1 ]; then
     bersih) bersih;;
     cek)    cek_alat;;
     peran)  python3 "$ROOT/00-common/atur_peran.py";;
-    *) echo "aksi tidak dikenal: $aksi  (pdf|buka|bersih|cek|peran)"; exit 2;;
+    dosen)  python3 "$ROOT/00-common/atur_peran.py" dosen;;
+    *) echo "aksi tidak dikenal: $aksi  (pdf|buka|bersih|cek|peran|dosen)"; exit 2;;
   esac
   exit $?
 fi
@@ -138,6 +139,7 @@ while true; do
   echo "  3) Cek alat yang dibutuhkan"
   echo "  4) Bersihkan berkas sementara"
   echo "  5) Atur dosen / peran  (pembimbing, penguji, ketua prodi, dekan)"
+  echo "  6) Ubah data dosen     (NIDN, NUPTK, tambah dosen)"
   echo "  0) Keluar"
   read -r -p "Pilihan: " p
   case "$p" in
@@ -146,6 +148,7 @@ while true; do
     3) cek_alat;;
     4) bersih;;
     5) python3 "$ROOT/00-common/atur_peran.py";;
+    6) python3 "$ROOT/00-common/atur_peran.py" dosen;;
     0|q|Q) echo "Sampai jumpa."; exit 0;;
     *) gagal "pilihan tidak dikenal";;
   esac

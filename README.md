@@ -45,6 +45,7 @@ Folder berawalan `00-` bukan tahapan, melainkan pendukung (pedoman, panduan, con
 ./menu.sh pdf semua            # PDF semua template
 ./menu.sh pdf contoh           # PDF tiga dokumen contoh
 ./menu.sh peran                # atur pembimbing, penguji, ketua prodi, dekan
+./menu.sh dosen                # ubah NIDN/NUPTK atau tambah dosen
 ./menu.sh buka proposal        # buka hasilnya
 ./menu.sh bersih               # hapus berkas sementara
 ```
@@ -74,6 +75,6 @@ menu.sh            menu pembuat PDF
 ## Pertanyaan yang sering muncul
 
 - **Word kosong pada daftar isi?** Daftar isi, tabel, gambar, dan lampiran di Word berupa *field*. Pilih **Ya/Yes** saat Word menawarkan pembaruan, atau tekan Ctrl+A lalu F9.
-- **Mengganti nama dosen?** Jalankan `./menu.sh peran`, atau edit `00-common/peran.tex`. Daftar dosen ada di `00-common/dosen.tex`.
+- **Mengganti nama dosen?** Jalankan `./menu.sh peran`, atau edit `00-common/peran.tex`. Daftar dosen ada di `00-common/dosen.tex`; ubah nomor (NIDN atau NUPTK) atau tambah dosen lewat `./menu.sh dosen`.
 - **Apakah data pada contoh asli?** Tidak. Nama, NPM, angka hasil, dan peran dosen di `00-contoh/` fiktif dan hanya memperagakan format.
 - **Bab IV Pedoman** (tata cara pengajuan, bimbingan, seminar, ujian) bersifat umum; ikuti ketentuan terbaru Program Studi.

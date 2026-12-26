@@ -55,16 +55,19 @@ cek_alat() {
 }
 
 buat_pdf() {  # $1 = nama dokumen
-  local d="$1" dir b h
+  local d="$1" dir b h status
   dir=$(dirdok "$d"); b=$(berkas "$d"); h=$(hasildir "$d")
   info "PDF  ← $d  ($(judul "$d"))"
   if ! command -v latexmk >/dev/null 2>&1; then gagal "latexmk tidak ditemukan"; return 1; fi
   ( cd "$ROOT/$dir" && latexmk -xelatex -interaction=nonstopmode -halt-on-error "$b.tex" >"$ROOT/build/$d-latex.log" 2>&1 )
-  if [ -f "$ROOT/$dir/$b.pdf" ] && ! grep -q '^!' "$ROOT/build/$d-latex.log"; then
+  status=$?   # bukan 0 = gagal, walaupun PDF lama masih ada
+  if [ $status -eq 0 ] && [ -f "$ROOT/$dir/$b.pdf" ]; then
     mkdir -p "$ROOT/$h"; cp "$ROOT/$dir/$b.pdf" "$ROOT/$h/$b.pdf"
     ok "$h/$b.pdf"
   else
-    gagal "gagal membuat PDF — lihat build/$d-latex.log"; grep -m3 -A3 '^!' "$ROOT/build/$d-latex.log"; return 1
+    gagal "gagal membuat PDF — lihat build/$d-latex.log (PDF lama di $h/ tidak diubah)"
+    grep -m3 -A3 -E '^!|^[^ ]+\.(tex|sty):[0-9]+: |^(ERROR|biber): |^error: ' "$ROOT/build/$d-latex.log"
+    return 1
   fi
 }
 

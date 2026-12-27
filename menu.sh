@@ -2,7 +2,7 @@
 # menu.sh -- menu untuk membuat PDF (LaTeX) dari dokumen skripsi. Berkas Word (.docx) siap pakai ada di 00-output/.
 #
 # Pemakaian interaktif :  ./menu.sh
-# Pemakaian langsung   :  ./menu.sh pdf|buka|bersih|cek|peran  [proposal|formulir|seminar-hasil|skripsi|semua|contoh]
+# Pemakaian langsung   :  ./menu.sh pdf|buka|bersih|cek|peran|dosen  [proposal|formulir|seminar-hasil|skripsi|jurnal|semua|contoh]
 #                         contoh:  ./menu.sh pdf proposal      (dokumen contoh terisi:  ./menu.sh pdf contoh)
 
 set -u
@@ -10,8 +10,8 @@ cd "$(dirname "$0")"
 ROOT="$(pwd)"
 export TEXINPUTS="$ROOT/00-common//:${TEXINPUTS:-}"
 
-DOKUMEN=(proposal formulir seminar-hasil skripsi)   # Pedoman: hanya PDF (00-pedoman/pedoman.pdf), sumbernya tidak dibagikan
-CONTOH=(contoh-proposal contoh-hasil contoh-skripsi)   # dokumen contoh terisi (folder 00-contoh/)
+DOKUMEN=(proposal formulir seminar-hasil skripsi jurnal)   # Pedoman: hanya PDF (00-pedoman/pedoman.pdf), sumbernya tidak dibagikan
+CONTOH=(contoh-proposal contoh-hasil contoh-skripsi contoh-jurnal)   # dokumen contoh terisi (folder 00-contoh/)
 # (macOS memakai bash 3.2: tanpa array asosiatif)
 judul() {
   case "$1" in
@@ -20,14 +20,16 @@ judul() {
     formulir) echo "Formulir Pengajuan Judul";;
     seminar-hasil) echo "Format Seminar Hasil";;
     skripsi) echo "Format Skripsi";;
+    jurnal) echo "Template Artikel Jurnal (IEEE)";;
     contoh-proposal) echo "CONTOH Proposal Skripsi (terisi)";;
     contoh-hasil) echo "CONTOH Seminar Hasil (terisi)";;
     contoh-skripsi) echo "CONTOH Skripsi (terisi)";;
+    contoh-jurnal) echo "CONTOH Artikel Jurnal IEEE (terisi)";;
   esac
 }
 # folder sumber, nama berkas, dan folder output tiap dokumen (dokumen contoh ada di 00-contoh/)
-dirdok()  { case "$1" in contoh-proposal) echo 00-contoh/proposal;; contoh-hasil) echo 00-contoh/seminar-hasil;; contoh-skripsi) echo 00-contoh/skripsi;;
-                         pedoman) echo 00-pedoman;; formulir) echo 01-formulir;; proposal) echo 02-proposal;; seminar-hasil) echo 03-seminar-hasil;; skripsi) echo 04-skripsi;;
+dirdok()  { case "$1" in contoh-proposal) echo 00-contoh/proposal;; contoh-hasil) echo 00-contoh/seminar-hasil;; contoh-skripsi) echo 00-contoh/skripsi;; contoh-jurnal) echo 00-contoh/jurnal;;
+                         pedoman) echo 00-pedoman;; formulir) echo 01-formulir;; proposal) echo 02-proposal;; seminar-hasil) echo 03-seminar-hasil;; skripsi) echo 04-skripsi;; jurnal) echo 05-jurnal;;
                          *) echo "$1";; esac; }
 berkas()  { basename "$(dirdok "$1")" | sed 's/^[0-9][0-9]-//'; }   # nama berkas = nama folder tanpa nomor
 hasildir(){ case "$1" in contoh-*) echo 00-contoh/output;; *) echo 00-output;; esac; }
@@ -53,16 +55,19 @@ cek_alat() {
 }
 
 buat_pdf() {  # $1 = nama dokumen
-  local d="$1" dir b h
+  local d="$1" dir b h status
   dir=$(dirdok "$d"); b=$(berkas "$d"); h=$(hasildir "$d")
   info "PDF  ← $d  ($(judul "$d"))"
   if ! command -v latexmk >/dev/null 2>&1; then gagal "latexmk tidak ditemukan"; return 1; fi
   ( cd "$ROOT/$dir" && latexmk -xelatex -interaction=nonstopmode -halt-on-error "$b.tex" >"$ROOT/build/$d-latex.log" 2>&1 )
-  if [ -f "$ROOT/$dir/$b.pdf" ] && ! grep -q '^!' "$ROOT/build/$d-latex.log"; then
+  status=$?   # bukan 0 = gagal, walaupun PDF lama masih ada
+  if [ $status -eq 0 ] && [ -f "$ROOT/$dir/$b.pdf" ]; then
     mkdir -p "$ROOT/$h"; cp "$ROOT/$dir/$b.pdf" "$ROOT/$h/$b.pdf"
     ok "$h/$b.pdf"
   else
-    gagal "gagal membuat PDF — lihat build/$d-latex.log"; grep -m3 -A3 '^!' "$ROOT/build/$d-latex.log"; return 1
+    gagal "gagal membuat PDF — lihat build/$d-latex.log (PDF lama di $h/ tidak diubah)"
+    grep -m3 -A3 -E '^!|^[^ ]+\.(tex|sty):[0-9]+: |^(ERROR|biber): |^error: ' "$ROOT/build/$d-latex.log"
+    return 1
   fi
 }
 
@@ -103,11 +108,12 @@ pilih_dokumen() {
   echo "  2) $(judul formulir)" >&2
   echo "  3) $(judul seminar-hasil)" >&2
   echo "  4) $(judul skripsi)" >&2
-  echo "  5) Semua dokumen (template)" >&2
-  echo "  6) CONTOH terisi: proposal, seminar hasil, skripsi (folder 00-contoh/)" >&2
-  read -r -p "Nomor [5]: " n
-  case "${n:-5}" in
-    1) echo proposal;; 2) echo formulir;; 3) echo seminar-hasil;; 4) echo skripsi;; 5) echo semua;; 6) echo contoh;;
+  echo "  5) $(judul jurnal)" >&2
+  echo "  6) Semua dokumen (template)" >&2
+  echo "  7) CONTOH terisi: proposal, seminar hasil, skripsi, jurnal (folder 00-contoh/)" >&2
+  read -r -p "Nomor [6]: " n
+  case "${n:-6}" in
+    1) echo proposal;; 2) echo formulir;; 3) echo seminar-hasil;; 4) echo skripsi;; 5) echo jurnal;; 6) echo semua;; 7) echo contoh;;
     *) echo semua;;
   esac
 }
@@ -115,7 +121,7 @@ pilih_dokumen() {
 # ---------- mode perintah langsung ----------
 if [ $# -ge 1 ]; then
   aksi="$1"; dok="${2:-semua}"
-  case "$dok" in proposal|formulir|seminar-hasil|skripsi|semua|contoh|contoh-proposal|contoh-hasil|contoh-skripsi) ;; *) echo "dokumen tidak dikenal: $dok"; exit 2;; esac
+  case "$dok" in proposal|formulir|seminar-hasil|skripsi|jurnal|semua|contoh|contoh-proposal|contoh-hasil|contoh-skripsi|contoh-jurnal) ;; *) echo "dokumen tidak dikenal: $dok"; exit 2;; esac
   case "$aksi" in
     pdf)    untuk_dokumen buat_pdf  "$dok";;
     buka)   if [ "$dok" = semua ]; then for x in "${DOKUMEN[@]}"; do buka_hasil "$x"; done
@@ -124,7 +130,8 @@ if [ $# -ge 1 ]; then
     bersih) bersih;;
     cek)    cek_alat;;
     peran)  python3 "$ROOT/00-common/atur_peran.py";;
-    *) echo "aksi tidak dikenal: $aksi  (pdf|buka|bersih|cek|peran)"; exit 2;;
+    dosen)  python3 "$ROOT/00-common/atur_peran.py" dosen;;
+    *) echo "aksi tidak dikenal: $aksi  (pdf|buka|bersih|cek|peran|dosen)"; exit 2;;
   esac
   exit $?
 fi
@@ -138,6 +145,7 @@ while true; do
   echo "  3) Cek alat yang dibutuhkan"
   echo "  4) Bersihkan berkas sementara"
   echo "  5) Atur dosen / peran  (pembimbing, penguji, ketua prodi, dekan)"
+  echo "  6) Ubah data dosen     (NIDN, NUPTK, tambah dosen)"
   echo "  0) Keluar"
   read -r -p "Pilihan: " p
   case "$p" in
@@ -146,6 +154,7 @@ while true; do
     3) cek_alat;;
     4) bersih;;
     5) python3 "$ROOT/00-common/atur_peran.py";;
+    6) python3 "$ROOT/00-common/atur_peran.py" dosen;;
     0|q|Q) echo "Sampai jumpa."; exit 0;;
     *) gagal "pilihan tidak dikenal";;
   esac

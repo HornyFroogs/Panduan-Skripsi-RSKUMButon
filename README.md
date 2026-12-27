@@ -1,104 +1,283 @@
-# Panduan Skripsi — Rekayasa Sistem Komputer, FT UM Buton
+<div align="center">
 
-Template dan panduan penulisan skripsi untuk mahasiswa **Program Studi Rekayasa Sistem Komputer (RSK), Fakultas Teknik, Universitas Muhammadiyah Buton**. Semua dokumen ditulis dalam **LaTeX** dan hasilnya berupa **PDF** yang tata letaknya sesuai pedoman. Berkas **Word (.docx)** siap pakai juga disediakan di `00-output/`.
+<img src="00-gambar/logo-umbuton.png" alt="Logo Universitas Muhammadiyah Buton" width="120">
 
-> **Mulai cepat:** baca [Pedoman](00-pedoman/pedoman.pdf), lihat [contoh skripsi terisi](00-contoh/output/skripsi.pdf), lalu edit template tahap Anda. Cara memasang dan memakai ada di [Panduan LaTeX](00-panduan/panduan-latex.pdf).
+# Panduan dan Template Skripsi
 
-## Alur tahapan skripsi
+**Program Studi Rekayasa Sistem Komputer · Fakultas Teknik**<br>**Universitas Muhammadiyah Buton**
 
-| Tahap | Folder | Dokumen | Contoh PDF |
-| :-: | --- | --- | --- |
-| 1 | [`01-formulir/`](01-formulir) | Formulir pengajuan judul (3 usulan judul) | [formulir.pdf](01-formulir/formulir.pdf) |
-| 2 | [`02-proposal/`](02-proposal) | Template proposal: sampul, persetujuan, abstrak, Bab I–III, daftar pustaka | [proposal.pdf](02-proposal/proposal.pdf) |
-| 3 | [`03-seminar-hasil/`](03-seminar-hasil) | Format seminar hasil: Bab I–V, daftar pustaka, lampiran | [seminar-hasil.pdf](03-seminar-hasil/seminar-hasil.pdf) |
-| 4 | [`04-skripsi/`](04-skripsi) | Format skripsi: pengesahan, keaslian, abstrak, kata pengantar, Bab I–V, lampiran | [skripsi.pdf](04-skripsi/skripsi.pdf) |
+Template LaTeX dan Word dengan format yang sudah sesuai pedoman.
 
-Folder berawalan `00-` bukan tahapan, melainkan pendukung (pedoman, panduan, contoh, hasil, gaya bersama).
+[Mulai cepat](#mulai-cepat) · [Unduh dokumen](#dokumen) · [Cara menulis](#menulis-isi-skripsi) · [Perintah](#perintah-menush) · [Aturan format](#aturan-format) · [Masalah umum](#masalah-umum)
 
-## Apa yang sudah otomatis
+</div>
 
-| Hal | Pengaturan yang sudah tertanam |
+---
+
+Repositori ini berisi pedoman penulisan, formulir, template tiap tahap skripsi, dan contoh yang sudah terisi. Margin, spasi, nomor halaman, daftar isi, dan daftar pustaka diatur otomatis, jadi mahasiswa cukup mengisi teksnya.
+
+## Pratinjau
+
+| Formulir judul | Proposal | Seminar hasil | Skripsi | Artikel jurnal |
+| :---: | :---: | :---: | :---: | :---: |
+| [<img src="00-gambar/pratinjau/formulir.png" alt="Halaman pertama formulir pengajuan judul" width="160">](00-output/formulir.pdf) | [<img src="00-gambar/pratinjau/proposal.png" alt="Halaman jadwal penelitian pada contoh proposal" width="160">](00-contoh/output/proposal.pdf) | [<img src="00-gambar/pratinjau/seminar-hasil.png" alt="Halaman hasil dengan tabel dan grafik pada contoh seminar hasil" width="160">](00-contoh/output/seminar-hasil.pdf) | [<img src="00-gambar/pratinjau/skripsi.png" alt="Sampul contoh skripsi" width="160">](00-contoh/output/skripsi.pdf) | [<img src="00-gambar/pratinjau/jurnal.png" alt="Halaman pertama contoh artikel jurnal dua kolom" width="160">](00-contoh/output/jurnal.pdf) |
+
+Klik gambar untuk membuka PDF-nya. Nama, NPM, angka hasil, dan peran dosen pada contoh adalah **data fiktif**.
+
+## Dokumen
+
+Folder `01` sampai `05` mengikuti urutan pengerjaan skripsi.
+
+| Tahap | Dokumen | Template | Contoh terisi | Sumber |
+| :---: | --- | --- | --- | --- |
+| 1 | Formulir Pengajuan Judul | [PDF](00-output/formulir.pdf) · [Word](00-output/formulir.docx) | – | [`01-formulir/`](01-formulir/) |
+| 2 | Proposal Skripsi | [PDF](00-output/proposal.pdf) · [Word](00-output/proposal.docx) | [PDF](00-contoh/output/proposal.pdf) · [Word](00-contoh/output/proposal.docx) | [`02-proposal/`](02-proposal/) |
+| 3 | Seminar Hasil | [PDF](00-output/seminar-hasil.pdf) · [Word](00-output/seminar-hasil.docx) | [PDF](00-contoh/output/seminar-hasil.pdf) · [Word](00-contoh/output/seminar-hasil.docx) | [`03-seminar-hasil/`](03-seminar-hasil/) |
+| 4 | Skripsi | [PDF](00-output/skripsi.pdf) · [Word](00-output/skripsi.docx) | [PDF](00-contoh/output/skripsi.pdf) · [Word](00-contoh/output/skripsi.docx) | [`04-skripsi/`](04-skripsi/) |
+| 5 | Artikel Jurnal (IEEE) | [PDF](00-output/jurnal.pdf) | [PDF](00-contoh/output/jurnal.pdf) | [`05-jurnal/`](05-jurnal/) |
+
+Bacaan pendukung:
+
+- **Pedoman Penulisan Skripsi** ([PDF](00-pedoman/pedoman.pdf)): aturan isi, format, dan tata cara.
+- **Panduan LaTeX** ([baca di GitHub](00-panduan/panduan-latex.md) · [PDF](00-panduan/panduan-latex.pdf) · [Word](00-panduan/panduan-latex.docx)): cara mengedit tabel, gambar, persamaan, dan sitasi secara rinci.
+
+<details>
+<summary><b>Isi tiap dokumen</b></summary>
+
+| Dokumen | Isi |
 | --- | --- |
-| Kertas dan margin | A4; kiri 4, atas 4, kanan 3, bawah 3 cm (formulir: Arial 12) |
-| Huruf dan spasi | Times New Roman 12 pt; isi 1,5 spasi; abstrak, judul tabel/gambar, daftar, daftar pustaka, dan lampiran 1 spasi; alinea menjorok 1 cm, rata kanan-kiri |
-| Judul bab | `BAB I` + judul (14 pt tebal, tengah), tiap bab di halaman baru; subbab sampai tiga tingkat |
-| Nomor halaman | Sampul, persetujuan, pengesahan, keaslian: tanpa nomor; abstrak sampai daftar lampiran: romawi; isi: arab |
-| Tabel dan gambar | Nomor per bab (Tabel 2.1, Gambar 3.2; lampiran L1.1); judul tabel di atas, judul gambar di bawah |
-| Daftar isi, tabel, gambar, lampiran | Dibuat otomatis (daftar singkatan diisi manual, opsional) |
-| Sitasi dan daftar pustaka | **APA edisi ke-7**. Catat sumber sekali di `00-common/pustaka.bib`, panggil dengan `\parencite{kunci}` atau `\textcite{kunci}`; daftar pustaka tersusun sendiri |
-| Nama dosen | Pembimbing, penguji, Ketua Prodi, dan Dekan diatur sekali, lalu dipakai di semua dokumen |
+| Formulir judul | Identitas mahasiswa, tiga usulan judul (masing-masing dua halaman), dan halaman verifikasi |
+| Proposal | Sampul, lembar persetujuan, abstrak, daftar isi, Bab I–III (termasuk jadwal), daftar pustaka |
+| Seminar hasil | Sampul, lembar persetujuan, abstrak, daftar isi/tabel/gambar/lampiran, Bab I–V, daftar pustaka, lampiran |
+| Skripsi | Isi seminar hasil, ditambah halaman pengesahan, pernyataan keaslian, dan kata pengantar |
+| Artikel jurnal | Ringkasan skripsi dalam dua kolom: abstrak, Pendahuluan, Metode, Hasil dan Pembahasan, Kesimpulan, daftar pustaka |
 
-## Cara pakai
+</details>
 
-**1. Pasang program** (macOS; periksa dengan `./menu.sh cek`):
+## Mulai cepat
 
-| Program | Fungsi | Pasang |
+> [!TIP]
+> Hanya ingin mengisi lewat Word? Unduh berkas Word dari tabel [Dokumen](#dokumen). Tidak perlu memasang apa pun.
+
+### 1. Pasang alat yang dibutuhkan
+
+| Alat | Kegunaan | Pemasangan di macOS |
 | --- | --- | --- |
-| `xelatex`, `latexmk`, `biber` | membuat PDF dan daftar pustaka | `brew install --cask mactex-no-gui` |
-| `python3` | mengatur nama dosen (`./menu.sh peran`) | bawaan macOS |
+| `xelatex`, `latexmk`, `biber` | Membuat PDF dan daftar pustaka | `brew install --cask mactex-no-gui` |
+| `python3` | Mengatur data dan peran dosen | Periksa dengan `./menu.sh cek` |
 
-**2. Jalankan menu:**
+Skrip `menu.sh` dibuat untuk macOS. Pada sistem lain, perintah `buka` tidak tersedia karena memakai `open` milik macOS.
+
+### 2. Ambil repositori dan periksa alatnya
 
 ```bash
-./menu.sh                      # menu interaktif
-./menu.sh pdf proposal         # buat PDF
-./menu.sh pdf semua            # PDF semua template
-./menu.sh pdf contoh           # PDF tiga dokumen contoh
-./menu.sh peran                # atur pembimbing, penguji, ketua prodi, dekan
-./menu.sh buka proposal        # buka hasilnya
-./menu.sh bersih               # hapus berkas sementara
+git clone https://github.com/randoago/Panduan-Skripsi-RSKUMButon.git
+cd Panduan-Skripsi-RSKUMButon
+./menu.sh cek
 ```
 
-Pilihan dokumen: `proposal`, `formulir`, `seminar-hasil`, `skripsi`, `semua`, `contoh` (atau `contoh-proposal`, `contoh-hasil`, `contoh-skripsi`). Hasil ada di `00-output/`; hasil dokumen contoh di `00-contoh/output/`.
+### 3. Buat dokumen pertama
 
-**3. Edit isi** hanya pada berkas `.tex` di folder `bab/` tiap tahap, lalu buat ulang PDF. Ingin menambah bab? Buat `bab/NN-nama.tex`, lalu `\input{bab/NN-nama}` di berkas utama.
+```bash
+./menu.sh pdf proposal
+```
 
-Bisa juga memakai editor LaTeX (misalnya VS Code dengan LaTeX Workshop): buka berkas utama (`02-proposal/proposal.tex`, dan seterusnya) lalu tekan *Build*. Setiap folder sudah punya `latexmkrc` yang memilih XeLaTeX otomatis.
+Hasilnya ada di `00-output/proposal.pdf`. Jalankan `./menu.sh` tanpa tambahan apa pun untuk memakai menu interaktif.
 
-## Isi folder
+## Menulis isi skripsi
+
+Contoh di bawah memakai skripsi. Proposal dan seminar hasil bekerja dengan cara yang sama.
+
+### 1. Isi data diri dan judul
+
+Judul, nama, NPM, dan tahun diketik langsung di berkas halaman depan:
+
+| Berkas di `04-skripsi/bab/` | Yang diisi |
+| --- | --- |
+| `00-sampul.tex` | Sampul dan lembar persetujuan |
+| `00c-pengesahan.tex` | Halaman pengesahan |
+| `00d-keaslian.tex` | Pernyataan keaslian |
+| `00a-abstrak.tex`, `00e-kata-pengantar.tex` | Abstrak dan kata pengantar |
+
+### 2. Atur dosen dan perannya
+
+```bash
+./menu.sh peran
+```
+
+Pilih nomor dosen untuk Pembimbing I–II, Penguji I–III, Ketua Program Studi, dan Dekan. Tekan Enter untuk mempertahankan pilihan, atau ketik `0` untuk mengosongkan. Pilihan disimpan di `00-common/peran.tex` dan dipakai oleh semua template.
+
+Dosen belum ada di daftar, atau nomornya perlu diubah? Jalankan `./menu.sh dosen`. Di menu itu, ketik `nuptk` atau `nidn` untuk mengganti nomor yang dicetak bagi semua dosen; yang tidak punya nomor tersebut tetap memakai nomor satunya.
+
+Dosen juga dapat ditambahkan manual di [`00-common/dosen.tex`](00-common/dosen.tex), dengan label NIDN atau NUPTK ikut ditulis:
+
+```latex
+\newcommand{\dsnBudi}{Budi Santoso, S.T., M.T.}
+\newcommand{\nidnBudi}{NIDN. 0912345678}
+```
+
+### 3. Tulis isi tiap bab
+
+Satu bab adalah satu berkas di folder `bab/`, misalnya `01-pendahuluan.tex`. Nomor bab, subbab, tabel, dan gambar dibuat otomatis.
+
+```latex
+\chapter{PENDAHULUAN}
+\section{Latar Belakang}
+Paragraf pertama.
+
+Paragraf kedua dipisahkan oleh satu baris kosong.
+```
+
+Untuk menambah bab, buat `bab/NN-nama.tex`, lalu tambahkan `\input{bab/NN-nama}` di berkas utama, yaitu `skripsi.tex`.
+
+> [!WARNING]
+> Tulis tanda persen sebagai `\%`. Tanda `%` biasa membuat sisa baris dianggap komentar dan hilang dari hasil.
+
+### 4. Tambahkan sumber dan sitasi
+
+Catat setiap sumber satu kali di [`00-common/pustaka.bib`](00-common/pustaka.bib):
+
+```bibtex
+@book{ghosh2010,
+  author    = {Ghosh, Arunabha and Zhang, Jun and Andrews, Jeffrey G. and Muhamed, Rias},
+  title     = {Fundamentals of {LTE}},
+  date      = {2010},
+  publisher = {Prentice Hall},
+}
+```
+
+Lalu panggil dengan kuncinya:
+
+| Perintah | Hasil |
+| --- | --- |
+| `\parencite{ghosh2010}` | (Ghosh et al., 2010) |
+| `\textcite{andrews2007}` | Andrews (2007) |
+| `\parencite[15]{ghosh2010}` | (Ghosh et al., 2010, hlm. 15) |
+| `\cite{capozzi2013}` (khusus jurnal) | [1] |
+
+- Daftar pustaka tersusun otomatis dari sumber yang dikutip.
+- Hapus baris `\nocite{...}` di berkas daftar pustaka template. Baris itu hanya menampilkan contoh.
+- Artikel jurnal memakai daftar sumber sendiri di [`05-jurnal/pustaka.bib`](05-jurnal/pustaka.bib).
+
+### 5. Buat PDF
+
+```bash
+./menu.sh pdf skripsi
+```
+
+Berkas Word di `00-output/` adalah template siap pakai. `menu.sh` tidak membuatnya ulang, jadi isi yang Anda tulis di `.tex` hanya muncul di PDF.
+
+Saat membuka berkas Word, pilih **Yes/Ya** ketika diminta memperbarui *field* agar daftar isi, tabel, gambar, dan lampiran terisi. Jika terlewat, tekan Ctrl+A lalu F9.
+
+> [!IMPORTANT]
+> Pilih satu cara menulis sejak awal, yaitu LaTeX atau Word. Perubahan di berkas Word tidak kembali ke `.tex`, dan sebaliknya.
+
+## Perintah `menu.sh`
 
 ```text
-00-pedoman/        pedoman.pdf (aturan penulisan skripsi, hanya PDF)
-00-panduan/        panduan-latex (.md, .pdf, .docx): cara memakai dan mengedit
-00-contoh/         proposal, seminar hasil, dan skripsi contoh terisi (data fiktif) + output/
-00-output/         hasil PDF dan Word (.docx) siap pakai
-00-common/         gaya bersama, pustaka.bib, daftar dosen (dosen.tex), peran (peran.tex)
-00-gambar/         logo dan gambar contoh (diagram alat, rangkaian, prototipe)
-01-formulir/       tahap 1
-02-proposal/       tahap 2
-03-seminar-hasil/  tahap 3
-04-skripsi/        tahap 4 (isi per bab di bab/)
-menu.sh            menu pembuat PDF
+./menu.sh <aksi> <dokumen>
 ```
 
-## Pertanyaan yang sering muncul
+| Aksi | Fungsi |
+| --- | --- |
+| `pdf` | Membuat PDF (artikel jurnal hanya tersedia sebagai PDF) |
+| `buka` | Membuka hasil yang sudah dibuat |
+| `peran` | Mengatur peran dosen (pembimbing, penguji, dan lainnya) |
+| `dosen` | Mengubah NIDN/NUPTK atau menambah dosen |
+| `cek` | Memeriksa alat yang terpasang |
+| `bersih` | Menghapus berkas sementara |
 
-- **Word kosong pada daftar isi?** Daftar isi, tabel, gambar, dan lampiran di Word berupa *field*. Pilih **Ya/Yes** saat Word menawarkan pembaruan, atau tekan Ctrl+A lalu F9.
-- **Mengganti nama dosen?** Jalankan `./menu.sh peran`, atau edit `00-common/peran.tex`. Daftar dosen ada di `00-common/dosen.tex`.
-- **Apakah data pada contoh asli?** Tidak. Nama, NPM, angka hasil, dan peran dosen di `00-contoh/` fiktif dan hanya memperagakan format.
-- **Bab IV Pedoman** (tata cara pengajuan, bimbingan, seminar, ujian) bersifat umum; ikuti ketentuan terbaru Program Studi.
+| Pilihan dokumen | Cakupan | Folder hasil |
+| --- | --- | --- |
+| `formulir`, `proposal`, `seminar-hasil`, `skripsi`, `jurnal` | Satu dokumen | `00-output/` |
+| `semua` (bawaan) | Kelima dokumen di atas | `00-output/` |
+| `contoh-proposal`, `contoh-hasil`, `contoh-skripsi`, `contoh-jurnal` | Satu contoh | `00-contoh/output/` |
+| `contoh` | Keempat contoh | `00-contoh/output/` |
 
+```bash
+./menu.sh pdf skripsi       # satu dokumen
+./menu.sh pdf semua         # semua template
+./menu.sh pdf contoh        # semua contoh
+./menu.sh buka proposal     # buka hasilnya
+```
 
-## Panduan untuk AI
+> [!NOTE]
+> `./menu.sh bersih` juga menghapus PDF di folder sumber, misalnya `04-skripsi/skripsi.pdf`. Salinan di `00-output/` dan `00-contoh/output/` tetap ada.
 
-Repositori ini menyediakan lapisan dokumentasi terstruktur agar asisten AI dapat memahami sumber, aturan, template, dan alur kerja.
+<details>
+<summary><b>Memakai VS Code atau TeXstudio</b></summary>
 
-- Mulai dari [Indeks AI](AI-INDEX.md).
-- Baca [instruksi agen](AGENTS.md) sebelum mengubah berkas.
-- Periksa [prioritas sumber](ai/SOURCE-OF-TRUTH.md) untuk menyelesaikan konflik.
-- Gunakan [indeks sumber](ai/SOURCE-INDEX.yaml) untuk menemukan dokumen primer.
-- Lihat [panduan bab](ai/CHAPTER-GUIDE.md), [format dokumen](ai/FORMATTING.md), dan [daftar periksa](ai/CHECKLIST.md).
+Setiap folder dokumen memiliki `latexmkrc`, sehingga editor dapat langsung memakai XeLaTeX.
 
-Ringkasan AI bukan pengganti pedoman resmi. Nomor halaman dan ketentuan wajib harus diverifikasi langsung pada 00-pedoman/pedoman.pdf.
+- **VS Code:** pasang ekstensi *LaTeX Workshop*, buka berkas utama seperti `04-skripsi/skripsi.tex`, lalu tekan Ctrl+Alt+B (Cmd+Option+B di macOS).
+- **TeXstudio:** ubah perintah kompilasi menjadi `latexmk`, bukan `pdflatex`.
 
-## Dukungan AI
+Selalu kompilasi berkas utama, bukan berkas di dalam `bab/`. PDF dari editor tersimpan di folder dokumennya, bukan di `00-output/`.
 
-Repositori ini menyediakan lapisan dokumentasi agar asisten AI dapat memahami sumber, tahap dokumen, dan pengaturan template secara lebih konsisten.
+</details>
 
-- Mulai dari [AI-INDEX.md](AI-INDEX.md) untuk peta pengetahuan.
-- Ikuti instruksi agen pada [AGENTS.md](AGENTS.md).
-- Baca [ai/SOURCE-OF-TRUTH.md](ai/SOURCE-OF-TRUTH.md) sebelum menyimpulkan ketentuan resmi.
-- Gunakan [ai/CHAPTER-GUIDE.md](ai/CHAPTER-GUIDE.md), [ai/FORMATTING.md](ai/FORMATTING.md), dan prompt di [ai/prompts/](ai/prompts/).
-- Aturan terstruktur tersedia pada [ai/rules/](ai/rules/).
+## Aturan format
 
-Dokumentasi AI adalah indeks/ringkasan, bukan pedoman resmi baru. Periksa pedoman PDF dan sumber template untuk setiap klaim penting.
+Semua aturan ini sudah tertanam di template. Penjelasan lengkapnya ada di [Pedoman](00-pedoman/pedoman.pdf), Bab III.
+
+| Hal | Proposal, seminar hasil, dan skripsi |
+| --- | --- |
+| Kertas dan margin | A4; kiri 4 cm, atas 4 cm, kanan 3 cm, bawah 3 cm |
+| Huruf | Times New Roman 12 pt; judul bab 14 pt tebal |
+| Spasi isi | 1,5 spasi, rata kanan-kiri, alinea menjorok 1 cm |
+| Satu spasi | Abstrak, daftar, judul dan isi tabel, judul gambar, daftar pustaka, lampiran |
+| Judul bab | Di tengah, dimulai pada halaman baru; subbab paling banyak tiga tingkat |
+| Tabel | Kotak penuh, judul di **atas**, nomor per bab (Tabel 2.1) |
+| Gambar | Judul di **bawah**, nomor per bab (Gambar 3.2) |
+| Sitasi | APA edisi ke-7 |
+
+| Bagian | Nomor halaman |
+| --- | --- |
+| Sampul, persetujuan, pengesahan, keaslian | Tidak ditampilkan |
+| Abstrak sampai daftar lampiran | Romawi kecil, tengah bawah |
+| Bab I sampai lampiran | Arab; tengah bawah di awal bab, kanan atas di halaman berikutnya |
+
+**Pengecualian:** formulir memakai Arial 12 dengan margin sendiri. Artikel jurnal memakai format IEEE: A4, dua kolom, 10 pt, dengan sitasi bernomor.
+
+## Struktur folder
+
+```text
+Panduan-Skripsi-RSKUMButon/
+├── menu.sh               pembuat PDF
+├── 00-panduan/           panduan penggunaan LaTeX
+├── 00-pedoman/           pedoman penulisan skripsi (PDF)
+├── 00-contoh/            contoh terisi, dengan hasil di output/
+├── 00-output/            hasil PDF dan Word dari template
+├── 00-common/            gaya dan data bersama
+│   ├── dosen.tex         daftar dosen
+│   ├── peran.tex         pembimbing, penguji, ketua prodi, dekan
+│   ├── pustaka.bib       daftar sumber proposal, seminar hasil, skripsi
+│   └── *.sty, *.lbx      aturan tata letak dan sitasi
+├── 00-gambar/            logo dan gambar
+├── 01-formulir/          tahap 1
+├── 02-proposal/          tahap 2
+├── 03-seminar-hasil/     tahap 3
+├── 04-skripsi/           tahap 4
+│   ├── skripsi.tex       berkas utama
+│   └── bab/              isi, satu berkas per bagian
+└── 05-jurnal/            tahap 5, satu berkas jurnal.tex
+```
+
+Awalan `00` menandai folder pendukung.
+
+## Masalah umum
+
+| Gejala | Solusi |
+| --- | --- |
+| `File 'skripsi.sty' not found` | Kompilasi berkas utama lewat `./menu.sh` atau `latexmk` |
+| `fontspec ... requires XeTeX or LuaTeX` | Ganti pdfLaTeX dengan `latexmk` di editor |
+| Kalimat terpotong | Cari tanda `%` tanpa garis miring, lalu ubah menjadi `\%` |
+| Sitasi tampil sebagai `?` atau `[kunci]` | Periksa ejaan kunci di `pustaka.bib`, lalu buat ulang dokumen |
+| Daftar isi di Word kosong | Tekan Ctrl+A, lalu F9 |
+| `gagal membuat PDF` | Baca `build/<dokumen>-latex.log` |
+
+Daftar yang lebih lengkap ada di [Panduan LaTeX](00-panduan/panduan-latex.md#12-pemecahan-masalah).
+
+## Catatan penggunaan
+
+Isi `00-contoh/` hanya memperagakan format dan tidak boleh disalin sebagai isi skripsi. Jumlah bimbingan, batas waktu, batas kemiripan, dan syarat administrasi mengikuti ketentuan terbaru Program Studi. Bab IV Pedoman (pengajuan, bimbingan, seminar, dan ujian) juga masih bersifat umum.

@@ -1,27 +1,39 @@
 % =====================================================================
 %  DAFTAR DOSEN  --  Program Studi Rekayasa Sistem Komputer, UM Buton
-%  Satu dosen = dua makro:  \dsnKunci (nama dan gelar)  dan  \nidnKunci (NIDN).
+%  Satu dosen = dua makro:  \dsnKunci (nama dan gelar)  dan  \nidnKunci (nomor identitas
+%  LENGKAP DENGAN LABELNYA). Pilihan isi \nidnKunci:
+%     {NIDN. 0909038201}          punya NIDN (10 digit)
+%     {NUPTK. 6641774675130242}   punya NUPTK (16 digit)
+%     {}                          tidak punya keduanya: baris nomor dikosongkan
+%     {NIDN/NUPTK. ……………………}      belum diketahui: titik-titik untuk ditulis tangan
+%  Catatan "% NIDN=... NUPTK=..." di ujung baris menyimpan kedua nomor (- = tidak ada/belum diketahui).
+%  Cara mudah:  ./menu.sh dosen  (ubah nomor, tambah dosen, atau ganti semua dosen ke NIDN / NUPTK).
 %  Tambah dosen baru dengan menyalin dua baris di bawah. Peran (pembimbing, penguji, dst.)
 %  diatur di peran.tex atau lewat  ./menu.sh  ->  "Atur dosen / peran".
 % =====================================================================
 \newcommand{\dsnAwaluddin}{Muhammad Awaluddin, S.Kom., M.Kom}
-\newcommand{\nidnAwaluddin}{0909038201}
+\newcommand{\nidnAwaluddin}{NIDN. 0909038201}   % NIDN=0909038201 NUPTK=5641760661200012
 \newcommand{\dsnDarmawan}{Darmawan, S.Kom., M.Kom}
-\newcommand{\nidnDarmawan}{0911048204}
+\newcommand{\nidnDarmawan}{NIDN. 0911048204}   % NIDN=0911048204 NUPTK=8743760661110052
 \newcommand{\dsnRando}{Rando, S.Kom., M.Eng.}
-\newcommand{\nidnRando}{0911069501}
+\newcommand{\nidnRando}{NIDN. 0911069501}   % NIDN=0911069501 NUPTK=8943773674130252
 \newcommand{\dsnSaidi}{La Ode Muhammad Saidi, S.Si., M.Kom}
-\newcommand{\nidnSaidi}{0913038905}
+\newcommand{\nidnSaidi}{NIDN. 0913038905}   % NIDN=0913038905 NUPTK=7645767668130342
 \newcommand{\dsnDidin}{Didin Adri, S.Si., M.Sc}
-\newcommand{\nidnDidin}{0930088802}
+\newcommand{\nidnDidin}{NIDN. 0930088802}   % NIDN=0930088802 NUPTK=9162766667130233
 \newcommand{\dsnHibrian}{Muhammad Hibrian Wiwi, S.T., M.Kom}
-\newcommand{\nidnHibrian}{0930129003}
+\newcommand{\nidnHibrian}{NIDN. 0930129003}   % NIDN=0930129003 NUPTK=9562768669137013
 \newcommand{\dsnRasyid}{Muhammad Abdur Rasyid Asruddin, S.T., M.Kom}
-\newcommand{\nidnRasyid}{6641774675130242}
+\newcommand{\nidnRasyid}{NUPTK. 6641774675130242}   % NIDN=- NUPTK=6641774675130242
 \newcommand{\dsnFajar}{Ir. LM Fajar Israwan, S.Kom., M.Kom., M.M}
-\newcommand{\nidnFajar}{……………………}   % NIDN belum diisi
-\newcommand{\dsnSayfullah}{Ir. Muh. Sayfullah.S, S.T., M.T}
-\newcommand{\nidnSayfullah}{……………………}   % NIDN belum diisi
+\newcommand{\nidnFajar}{NIDN/NUPTK. ……………………}   % NIDN=- NUPTK=-
+\newcommand{\dsnSayfullah}{Ir. Muh. Sayfullah. S, S.T., M.T}
+\newcommand{\nidnSayfullah}{NIDN. 0923039301}   % NIDN=0923039301 NUPTK=2655771672130462
 % Dekan Fakultas Teknik
 \newcommand{\dsnAgusman}{Agusman, S.T., M.M}
-\newcommand{\nidnAgusman}{0917088206}
+\newcommand{\nidnAgusman}{NIDN. 0917088206}   % NIDN=0917088206 NUPTK=1149760661130303
+% Dosen tambahan (gelar belum diisi: lengkapi di belakang nama)
+\newcommand{\dsnRais}{Muh. Rais Akbar Maibara}
+\newcommand{\nidnRais}{NUPTK. 5840776677130322}   % NIDN=- NUPTK=5840776677130322
+\newcommand{\dsnAfriningsih}{Afriningsih Harjunianti}
+\newcommand{\nidnAfriningsih}{NUPTK. 1744771672230462}   % NIDN=- NUPTK=1744771672230462

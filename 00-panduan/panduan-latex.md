@@ -14,29 +14,31 @@ Anda **cukup mengedit berkas `.tex`**. PDF dibuat otomatis lewat menu, tidak per
 
 ## Struktur folder
 
-Folder berawalan `00-` bukan tahapan skripsi; `01` sampai `04` adalah tahapan yang berurutan.
+Folder berawalan `00-` bukan tahapan skripsi; `01` sampai `05` adalah tahapan yang berurutan.
 
 ```
 Panduan-Skripsi-RSKUMButon/
 ├── menu.sh                menu pembuat PDF
 ├── 00-panduan/            panduan ini
 ├── 00-pedoman/            pedoman.pdf (hanya PDF)
-├── 00-contoh/             contoh terisi: proposal, seminar-hasil, skripsi (+ output/)
+├── 00-contoh/             contoh terisi: proposal, seminar-hasil, skripsi, jurnal (+ output/)
 ├── 00-output/             hasil: *.pdf dan *.docx
 ├── 00-common/             gaya dan data bersama (jarang diubah)
 │   ├── skripsi.sty, skripsi-bab.sty   tata letak
 │   ├── skripsi-pustaka.sty            sitasi dan daftar pustaka APA 7
 │   ├── indonesian-apa.lbx             istilah APA bahasa Indonesia
-│   ├── pustaka.bib                    daftar sumber (dipakai semua dokumen)
+│   ├── jurnal.sty, indonesian-ieee.lbx   gaya artikel jurnal IEEE dan istilahnya
+│   ├── pustaka.bib                    daftar sumber (proposal, seminar hasil, skripsi)
 │   ├── dosen.tex                      daftar dosen
 │   └── peran.tex                      pembimbing, penguji, dan seterusnya
 ├── 00-gambar/             logo dan gambar
 ├── 01-formulir/           tahap 1: formulir pengajuan judul (formulir.tex)
 ├── 02-proposal/           tahap 2: proposal (proposal.tex, bab/)
 ├── 03-seminar-hasil/      tahap 3: seminar hasil (struktur sama dengan skripsi)
-└── 04-skripsi/            tahap 4: skripsi
-    ├── skripsi.tex        berkas utama (sampul, halaman depan, daftar bab)
-    └── bab/               satu berkas per bab
+├── 04-skripsi/            tahap 4: skripsi
+│   ├── skripsi.tex        berkas utama (sampul, halaman depan, daftar bab)
+│   └── bab/               satu berkas per bab
+└── 05-jurnal/             tahap 5: artikel jurnal IEEE dari skripsi (satu berkas jurnal.tex)
 ```
 
 # 2. Persiapan (sekali saja)
@@ -59,7 +61,7 @@ Font **Times New Roman** dipakai bila tersedia; jika tidak, otomatis diganti *Te
 ## Lewat menu (disarankan)
 
 ```bash
-cd panduan-skripsi
+cd Panduan-Skripsi-RSKUMButon
 ./menu.sh
 ```
 
@@ -74,12 +76,12 @@ Pilih: **1** Buat PDF, lalu pilih dokumen. Hasil ada di folder `00-output/`.
 ./menu.sh bersih             # menghapus berkas sementara
 ```
 
-Nama dokumen: `proposal`, `formulir`, `seminar-hasil`, `skripsi`, atau `semua`.
+Nama dokumen: `proposal`, `formulir`, `seminar-hasil`, `skripsi`, `jurnal`, atau `semua`.
 
 ## Membuat PDF tanpa menu
 
 ```bash
-cd skripsi
+cd 04-skripsi
 TEXINPUTS="../00-common//:" BIBINPUTS="../00-common//:" latexmk -xelatex skripsi.tex
 ```
 
@@ -344,28 +346,45 @@ Gunakan *Cari & Ganti* di editor agar semua kemunculan terganti sekaligus.
 
 # 7. Dosen dan peran (pembimbing, penguji, dst.)
 
-Daftar dosen ada di `00-common/dosen.tex` (nama, gelar, NIDN). Peran tiap dosen diatur **sekali** dan otomatis dipakai di sampul, lembar persetujuan/pengesahan, kata pengantar, dan abstrak semua dokumen.
+Daftar dosen ada di `00-common/dosen.tex` (nama, gelar, NIDN/NUPTK). Peran tiap dosen diatur **sekali** dan otomatis dipakai di sampul, lembar persetujuan/pengesahan, kata pengantar, dan abstrak semua dokumen.
 
 ## 7.1 Daftar dosen
 
-Satu dosen memiliki dua makro: `\dsn` + kunci (nama dan gelar) dan `\nidn` + kunci (NIDN). *Kunci* adalah singkatan yang dipakai di `peran.tex`. Nomor pada kolom pertama adalah nomor yang diketik di menu pengaturan peran (urutannya mengikuti isi `dosen.tex`).
+Satu dosen memiliki dua makro: `\dsn` + kunci (nama dan gelar) dan `\nidn` + kunci (nomor identitas lengkap dengan labelnya). *Kunci* adalah singkatan yang dipakai di `peran.tex`. Nomor pada kolom pertama adalah nomor yang diketik di menu pengaturan peran (urutannya mengikuti isi `dosen.tex`).
 
-| No | Nama dan gelar | NIDN | Kunci |
-|---|---------------------------------------------|------------------|-----------|
-| 1 | Muhammad Awaluddin, S.Kom., M.Kom | 0909038201 | Awaluddin |
-| 2 | Darmawan, S.Kom., M.Kom | 0911048204 | Darmawan |
-| 3 | Rando, S.Kom., M.Eng. | 0911069501 | Rando |
-| 4 | La Ode Muhammad Saidi, S.Si., M.Kom | 0913038905 | Saidi |
-| 5 | Didin Adri, S.Si., M.Sc | 0930088802 | Didin |
-| 6 | Muhammad Hibrian Wiwi, S.T., M.Kom | 0930129003 | Hibrian |
-| 7 | Muhammad Abdur Rasyid Asruddin, S.T., M.Kom | 6641774675130242 | Rasyid |
-| 8 | Ir. LM Fajar Israwan, S.Kom., M.Kom., M.M | (belum diisi) | Fajar |
-| 9 | Ir. Muh. Sayfullah.S, S.T., M.T | (belum diisi) | Sayfullah |
-| 10 | Agusman, S.T., M.M (Dekan Fakultas Teknik) | 0917088206 | Agusman |
+| No | Nama dan gelar | NIDN | NUPTK | Kunci |
+|--|--------------------------------------------|------------|------------------|------------|
+| 1 | Muhammad Awaluddin, S.Kom., M.Kom | 0909038201 | 5641760661200012 | Awaluddin |
+| 2 | Darmawan, S.Kom., M.Kom | 0911048204 | 8743760661110052 | Darmawan |
+| 3 | Rando, S.Kom., M.Eng. | 0911069501 | 8943773674130252 | Rando |
+| 4 | La Ode Muhammad Saidi, S.Si., M.Kom | 0913038905 | 7645767668130342 | Saidi |
+| 5 | Didin Adri, S.Si., M.Sc | 0930088802 | 9162766667130233 | Didin |
+| 6 | Muhammad Hibrian Wiwi, S.T., M.Kom | 0930129003 | 9562768669137013 | Hibrian |
+| 7 | Muhammad Abdur Rasyid Asruddin, S.T., M.Kom | - | 6641774675130242 | Rasyid |
+| 8 | Ir. LM Fajar Israwan, S.Kom., M.Kom., M.M | - | - | Fajar |
+| 9 | Ir. Muh. Sayfullah. S, S.T., M.T | 0923039301 | 2655771672130462 | Sayfullah |
+| 10 | Agusman, S.T., M.M (Dekan) | 0917088206 | 1149760661130303 | Agusman |
+| 11 | Muh. Rais Akbar Maibara | - | 5840776677130322 | Rais |
+| 12 | Afriningsih Harjunianti | - | 1744771672230462 | Afriningsih |
 
-Penguji I, II, dan III dipanggil lewat kunci dosen ini, mis. `\newcommand{\PengujiI}{\dsnFajar}\newcommand{\PengujiInidn}{\nidnFajar}` di `peran.tex`, atau cukup pilih nomornya lewat `./menu.sh peran`. Nama penguji pada halaman pengesahan lalu terisi otomatis.
+Tanda `-` berarti tidak ada atau belum diketahui.
 
-Contoh pemakaian kunci: untuk Awaluddin makro namanya `\dsnAwaluddin` dan makro NIDN-nya `\nidnAwaluddin`.
+Penguji I, II, dan III dipanggil lewat kunci dosen ini, mis. `\newcommand{\PengujiI}{\dsnFajar}` dan `\newcommand{\PengujiInidn}{\nidnFajar}` di `peran.tex`, atau cukup pilih nomornya lewat `./menu.sh peran`. Nama penguji pada halaman pengesahan lalu terisi otomatis.
+
+Contoh pemakaian kunci: untuk Awaluddin makro namanya `\dsnAwaluddin` dan makro nomornya `\nidnAwaluddin`.
+
+Label ikut ditulis di data dosen, sehingga dokumen otomatis menampilkan NIDN atau NUPTK sesuai orangnya:
+
+| Keadaan dosen | Isi `\nidn...` | Tampil di dokumen |
+|---|---|---|
+| Punya NIDN (10 digit) | `{NIDN. 0909038201}` | NIDN. 0909038201 |
+| Punya NUPTK (16 digit) | `{NUPTK. 6641774675130242}` | NUPTK. 6641774675130242 |
+| Tidak punya keduanya | `{}` | baris nomor kosong |
+| Belum diketahui | `{NIDN/NUPTK. ……………………}` | titik-titik untuk ditulis tangan |
+
+Cara termudah mengubahnya: `./menu.sh dosen` (atau nomor **6** pada menu interaktif), pilih nomor dosen, lalu pilih jenis identitasnya. Jangan mengetik lagi "NIDN." di berkas `.tex` dokumen.
+
+**Mengganti semua dosen ke NUPTK (atau kembali ke NIDN):** jalankan `./menu.sh dosen`, ketik `nuptk` (atau `nidn`), lalu Enter. Dosen yang tidak punya nomor tersebut otomatis tetap memakai nomor satunya. Kedua nomor tersimpan di ujung baris pada `dosen.tex` (`% NIDN=... NUPTK=...`), jadi tidak perlu diketik ulang. Setelah itu buat ulang dokumen.
 
 Dekan Fakultas Teknik sudah terisi tetap (Agusman, S.T., M.M) di `peran.tex`. Bila ada pergantian dekan, tambahkan dosen barunya (7.4) lalu pilih lewat menu.
 
@@ -373,7 +392,7 @@ Dekan Fakultas Teknik sudah terisi tetap (Agusman, S.T., M.M) di `peran.tex`. Bi
 
 Ada tujuh peran. Nama makronya dipakai di berkas `.tex`, dan di menu muncul dengan nama biasa:
 
-| Peran di menu | Makro nama | Makro NIDN | Dipakai di |
+| Peran di menu | Makro nama | Makro nomor (NIDN/NUPTK) | Dipakai di |
 |---|---|---|---|
 | Pembimbing I | `\PembimbingI` | `\PembimbingInidn` | lembar persetujuan, pengesahan, kata pengantar |
 | Pembimbing II | `\PembimbingII` | `\PembimbingIInidn` | lembar persetujuan, pengesahan, kata pengantar |
@@ -406,11 +425,11 @@ Nama pada lembar persetujuan dan pengesahan selalu tampil satu baris; bila terla
 
 ## 7.4 Menambah dosen baru
 
-Salin dua baris di `00-common/dosen.tex` dengan kunci baru (tanpa spasi atau tanda baca), lalu isi nama dan NIDN:
+Jalankan `./menu.sh dosen` lalu ketik `t`, atau salin dua baris di `00-common/dosen.tex` dengan kunci baru (tanpa spasi atau tanda baca), lalu isi nama dan nomornya:
 
 ```latex
 \newcommand{\dsnBudi}{Budi Santoso, S.T., M.T.}
-\newcommand{\nidnBudi}{0912345678}
+\newcommand{\nidnBudi}{NIDN. 0912345678}
 ```
 
 Dosen baru otomatis muncul di daftar menu pengaturan peran (di urutan paling bawah), dan kuncinya dapat dipakai di `peran.tex`. Perbarui juga tabel 7.1 pada panduan ini bila perlu.
@@ -493,3 +512,41 @@ Berkas `.docx` di `00-output/` (dan `00-contoh/output/`) adalah salinan siap pak
 3. Simpan gambar di `00-gambar/`.
 4. `./menu.sh pdf skripsi` → periksa `00-output/skripsi.pdf`.
 5. Perbaiki di `.tex`, ulangi langkah 4 sampai siap dikumpulkan.
+
+# 14. Artikel jurnal format IEEE (dari skripsi)
+
+Folder `05-jurnal/` berisi template artikel jurnal **format IEEE berbahasa Indonesia** yang dibuat dari skripsi. Hasilnya dua kolom (kelas `IEEEtran`, A4, 10 pt), sekitar 4 sampai 8 halaman. Contoh terisi yang diringkas dari skripsi contoh ada di `00-contoh/jurnal/`.
+
+```bash
+./menu.sh pdf jurnal            # template  -> 00-output/jurnal.pdf
+./menu.sh pdf contoh-jurnal     # contoh    -> 00-contoh/output/jurnal.pdf
+```
+
+Hanya PDF yang tersedia; artikel dua kolom IEEE tidak dikonversi ke Word.
+
+## 14.1 Struktur berkas
+
+| Berkas | Isi |
+|---|---|
+| `05-jurnal/jurnal.tex` | **satu berkas** berisi judul, penulis, abstrak, kata kunci, semua bagian, dan daftar pustaka |
+| `05-jurnal/pustaka.bib` | daftar sumber khusus jurnal (terpisah dari skripsi) |
+| `00-common/jurnal.sty` | font, bahasa, sitasi IEEE, makro gambar |
+| `00-common/indonesian-ieee.lbx` | istilah daftar pustaka berbahasa Indonesia (dan, dalam, hlm., vol., no., Tersedia) |
+
+Bagian artikel (Pendahuluan, Metode Penelitian, Hasil dan Pembahasan, Kesimpulan) berurutan di dalam `jurnal.tex`, masing-masing diringkas dari bab skripsi yang bersesuaian (Pendahuluan dari Bab I dan II, Metode dari Bab III, Hasil dan Pembahasan dari Bab IV, Kesimpulan dari Bab V). Penulis disusun dalam **tiga kolom** (mahasiswa, Pembimbing I, Pembimbing II) dengan makro `\tigapenulis{...}{...}{...}` dan `\kolompenulis{nama}{surel}` di `jurnal.sty`. Nama pembimbing otomatis diambil dari `peran.tex` (atur lewat `./menu.sh peran`); tulis nama mahasiswa dan surel tiap penulis langsung di `jurnal.tex`.
+
+## 14.2 Perbedaan dengan skripsi
+
+- **Sitasi bernomor**: pakai `\cite{kunci}` (hasil: [1]) atau `\cite{kunci1,kunci2}` ([1], [2]); bukan `\parencite` (APA). Sumbernya `pustaka.bib` **milik jurnal sendiri** (`05-jurnal/pustaka.bib`, contoh: `00-contoh/jurnal/pustaka.bib`), terpisah dari `00-common/pustaka.bib` milik skripsi. Salin entri dari pustaka skripsi bila ingin dipakai juga di jurnal.
+- **Daftar pustaka gaya IEEE**: diurutkan menurut kemunculan di teks, bukan abjad, dan dibuat otomatis.
+- **Judul bagian**: `\section{...}` menjadi **I. PENDAHULUAN** (kapital kecil, tengah); `\subsection` menjadi **A. Judul**.
+- **Tabel dan gambar**: keterangan tabel di atas (TABEL I), keterangan gambar di bawah (Gambar 1.), dirujuk dengan `Tabel~\ref{label}` dan `Gambar~\ref{label}`. Tabel memakai `booktabs` (`\toprule`, `\midrule`, `\bottomrule`), tanpa garis tegak.
+- **Gambar selebar kolom**: `\gambarkolom{berkas}{keterangan}{label}`, atau `\gambarkolomlebar{0.8}{berkas}{keterangan}{label}` untuk 80% lebar kolom.
+- **Persamaan**: lingkungan `equation` bernomor (1), dirujuk `Persamaan~(\ref{label})`.
+- **Isi diringkas**: tidak ada bab, daftar isi, atau lampiran; teori dan tinjauan pustaka dipadatkan di Pendahuluan dan Metode.
+
+## 14.3 Catatan teknis
+
+- Dikompilasi dengan XeLaTeX; font utama *TeX Gyre Termes* (setara Times) agar judul bagian bisa berkapital kecil.
+- `\IEEEPARstart` bawaan IEEEtran tidak jalan di XeLaTeX, sehingga `jurnal.sty` menggantinya dengan versi sendiri; pemakaiannya tetap sama.
+- Peringatan `Font shape TU/ptm/... undefined` di awal log dapat diabaikan (IEEEtran meminta font Times lewat NFSS; sudah dialihkan ke font utama).

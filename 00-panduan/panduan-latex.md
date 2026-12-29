@@ -43,7 +43,7 @@ Panduan-Skripsi-RSKUMButon/
 
 # 2. Persiapan (sekali saja)
 
-Dibutuhkan lima program (`biber` ikut terpasang bersama MacTeX). Periksa dengan:
+Periksa program, format XeLaTeX, dan paket yang dibutuhkan dengan perintah berikut. Untuk Debian atau Ubuntu, lihat [petunjuk pemasangan](../README.md#mulai-cepat).
 
 ```bash
 ./menu.sh cek
@@ -51,7 +51,7 @@ Dibutuhkan lima program (`biber` ikut terpasang bersama MacTeX). Periksa dengan:
 
 | Program | Fungsi | Cara memasang (macOS) |
 |---|---|---|
-| `xelatex`, `latexmk`, `biber` | membuat PDF (`biber` menyusun daftar pustaka dari `pustaka.bib`) | `brew install --cask mactex-no-gui` |
+| `xelatex`, `latexmk`, `biber`, `kpsewhich`, `xdvipdfmx` | membuat PDF (`biber` menyusun daftar pustaka dari `pustaka.bib`) | `brew install --cask mactex-no-gui` |
 | `python3` | mengatur nama dosen (`./menu.sh peran`) | bawaan macOS |
 
 Font **Times New Roman** dipakai bila tersedia; jika tidak, otomatis diganti *TeX Gyre Termes* yang bentuknya serupa.
@@ -152,7 +152,7 @@ Nomor bab, subbab, dan daftar isi dibuat otomatis. Subbab ditulis dengan *Huruf 
 
 ## 5.2 Paragraf dan teks
 
-- Paragraf baru = **baris kosong** di antara dua paragraf. Jangan menekan spasi atau Tab untuk membuat alinea; menjorok 1,27 cm sudah otomatis.
+- Paragraf baru = **baris kosong** di antara dua paragraf. Jangan menekan spasi atau Tab untuk membuat alinea; alinea otomatis menjorok 1 cm sesuai bagian 3.3 [pedoman](../00-pedoman/pedoman.pdf#page=28).
 - Cetak miring: `\textit{template}` (kata asing/Inggris/Latin ditulis miring, sesuai pedoman).
 - Cetak tebal: `\textbf{penting}`.
 - Kutipan: gunakan tanda kutip dua melengkung langsung, misalnya “seperti ini”.

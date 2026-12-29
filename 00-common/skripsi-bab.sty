@@ -19,6 +19,9 @@
 \counterwithin{table}{chapter}
 \renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
 \renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+% Nomor lampiran L2.1 harus memiliki tujuan tautan yang berbeda dari 5.1.
+\renewcommand{\theHtable}{\thetable}
+\renewcommand{\theHfigure}{\thefigure}
 \renewcommand{\thechapter}{\Roman{chapter}}
 \renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
 

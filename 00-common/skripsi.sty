@@ -11,7 +11,10 @@
 
 % ---------- Bahasa ----------
 \RequirePackage{polyglossia}
-\setmainlanguage{indonesian}
+% Pada Polyglossia lama, bahasa Indonesia tersedia sebagai varian malay.
+\IfFileExists{gloss-indonesian.ldf}
+  {\setmainlanguage{indonesian}}
+  {\setmainlanguage[variant=indonesian]{malay}}
 
 % ---------- Paket umum ----------
 \RequirePackage{graphicx}
@@ -35,7 +38,8 @@
 \IfFontExistsTF{texgyretermes-math.otf}{\setmathfont{texgyretermes-math.otf}}{}   % rumus serasi dengan Times New Roman
 \RequirePackage{indentfirst}
 \RequirePackage[protrusion=false]{microtype}   % tanpa tonjolan huruf ke margin
-\RequirePackage[hidelinks]{hyperref}
+% Tujuan tautan tetap unik saat nomor halaman diulang setelah sampul.
+\RequirePackage[hidelinks,hypertexnames=false]{hyperref}
 \urlstyle{same}
 
 % ---------- Blok rata tengah satu spasi (sampul, judul halaman, dst.) ----------

@@ -6,7 +6,7 @@
 #                         contoh:  ./menu.sh pdf proposal      (dokumen contoh terisi:  ./menu.sh pdf contoh)
 
 set -u
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 ROOT="$(pwd)"
 export TEXINPUTS="$ROOT/00-common//:${TEXINPUTS:-}"
 
@@ -42,45 +42,74 @@ info() { echo "${Y}•${N} $*"; }
 
 # ---------- pekerjaan ----------
 cek_alat() {
-  local semua=0
-  for t in xelatex latexmk biber python3; do
+  local semua=0 t paket
+  for t in xelatex latexmk biber python3 kpsewhich xdvipdfmx; do
     if command -v "$t" >/dev/null 2>&1; then ok "$t  ($(command -v "$t"))"
     else gagal "$t belum terpasang"; semua=1; fi
   done
+  if command -v kpsewhich >/dev/null 2>&1; then
+    if ! kpsewhich -engine=xetex xelatex.fmt >/dev/null; then
+      gagal "xelatex.fmt tidak ditemukan. Jalankan fmtutil-user --byfmt xelatex pada TeX Live."
+      semua=1
+    fi
+    for paket in fontspec.sty polyglossia.sty csquotes.sty biblatex.sty apa.bbx ieee.bbx IEEEtran.cls texgyretermes-regular.otf; do
+      if ! kpsewhich "$paket" >/dev/null; then
+        gagal "$paket tidak ditemukan"
+        semua=1
+      fi
+    done
+  fi
   [ $semua -ne 0 ] && {
     echo
-    info "Pasang yang kurang:  brew install --cask mactex-no-gui"
+    info "Periksa petunjuk pemasangan di README.md (bagian Mulai cepat)."
   }
   return $semua
 }
 
 buat_pdf() {  # $1 = nama dokumen
-  local d="$1" dir b h status
+  local d="$1" dir b h status tmp
   dir=$(dirdok "$d"); b=$(berkas "$d"); h=$(hasildir "$d")
   info "PDF  ← $d  ($(judul "$d"))"
   if ! command -v latexmk >/dev/null 2>&1; then gagal "latexmk tidak ditemukan"; return 1; fi
+  if ! command -v xelatex >/dev/null 2>&1; then gagal "xelatex tidak ditemukan"; return 1; fi
+  if [ "$d" != formulir ] && ! command -v biber >/dev/null 2>&1; then
+    gagal "biber tidak ditemukan. Jalankan ./menu.sh cek."
+    return 1
+  fi
   ( cd "$ROOT/$dir" && latexmk -xelatex -interaction=nonstopmode -halt-on-error "$b.tex" >"$ROOT/build/$d-latex.log" 2>&1 )
   status=$?   # bukan 0 = gagal, walaupun PDF lama masih ada
-  if [ $status -eq 0 ] && [ -f "$ROOT/$dir/$b.pdf" ]; then
-    mkdir -p "$ROOT/$h"; cp "$ROOT/$dir/$b.pdf" "$ROOT/$h/$b.pdf"
+  if [ $status -eq 0 ] && [ -s "$ROOT/$dir/$b.pdf" ]; then
+    mkdir -p "$ROOT/$h" || return 1
+    if [ -d "$ROOT/$h/$b.pdf" ]; then
+      gagal "$h/$b.pdf berupa folder"
+      return 1
+    fi
+    tmp=$(mktemp "$ROOT/$h/.$b.pdf.XXXXXX") || return 1
+    if ! cp -p "$ROOT/$dir/$b.pdf" "$tmp" || ! mv -f "$tmp" "$ROOT/$h/$b.pdf"; then
+      rm -f "$tmp"
+      gagal "gagal menyimpan $h/$b.pdf"
+      return 1
+    fi
     ok "$h/$b.pdf"
   else
     gagal "gagal membuat PDF — lihat build/$d-latex.log (PDF lama di $h/ tidak diubah)"
-    grep -m3 -A3 -E '^!|^[^ ]+\.(tex|sty):[0-9]+: |^(ERROR|biber): |^error: ' "$ROOT/build/$d-latex.log"
+    grep -m3 -A3 -E '^!|^[^ ]+\.(tex|sty):[0-9]+: |^(ERROR|biber): |^error: |^ERROR - |^I can.t find the format file|^xdvipdfmx:fatal:' "$ROOT/build/$d-latex.log" || tail -n 12 "$ROOT/build/$d-latex.log"
     return 1
   fi
 }
 
 untuk_dokumen() {  # $1 = fungsi, $2 = nama dokumen atau 'semua'
-  local fn="$1" d="$2"
-  mkdir -p "$ROOT/build"
-  if [ "$d" = "semua" ]; then
-    for x in "${DOKUMEN[@]}"; do "$fn" "$x"; done
-  elif [ "$d" = "contoh" ]; then
-    for x in "${CONTOH[@]}"; do "$fn" "$x"; done
-  else
-    "$fn" "$d"
-  fi
+  local fn="$1" d="$2" x status=0
+  mkdir -p "$ROOT/build" || return 1
+  case "$d" in
+    semua)  set -- "${DOKUMEN[@]}";;
+    contoh) set -- "${CONTOH[@]}";;
+    *)      set -- "$d";;
+  esac
+  for x in "$@"; do
+    "$fn" "$x" || status=1
+  done
+  return "$status"
 }
 
 buka_hasil() {  # $1 = dokumen

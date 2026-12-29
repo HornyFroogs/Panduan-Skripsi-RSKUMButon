@@ -1,0 +1,43 @@
+version: 1
+default_stages: [proposal, seminar_hasil, skripsi]
+rules:
+  - id: FMT-PAPER-001
+    topic: paper_size
+    requirement: A4
+    status: documented_in_readme_and_template
+    sources: ["README.md", "00-common/skripsi-bab.sty"]
+  - id: FMT-MARGIN-001
+    topic: margins
+    requirement: {left_cm: 4, top_cm: 4, right_cm: 3, bottom_cm: 3}
+    status: documented_in_readme_and_template
+    sources: ["README.md", "00-common/skripsi-bab.sty"]
+  - id: FMT-FONT-001
+    topic: main_font
+    requirement: {preferred: "Times New Roman", size_pt: 12, fallback: "TeX Gyre Termes"}
+    status: documented_in_readme_and_template
+    sources: ["README.md", "00-common/skripsi.sty"]
+  - id: FMT-SPACING-001
+    topic: line_spacing
+    requirement: {word_description: "1.5", latex_setstretch: 1.43}
+    status: implementation_value_documented
+    sources: ["README.md", "00-common/skripsi-bab.sty"]
+  - id: FMT-INDENT-001
+    topic: paragraph_indent
+    requirement: {first_line_cm: 1}
+    status: verified_against_official_guide
+    pdf_page: 28
+    printed_page: 19
+    section: "3.3"
+    reviewed: "2026-12-29"
+    sources: ["00-pedoman/pedoman.pdf", "README.md", "00-common/skripsi-bab.sty", "00-panduan/panduan-latex.md"]
+  - id: FMT-CITATION-001
+    topic: citation_style
+    requirement: {style: APA, edition: 7, processor: Biber}
+    status: documented_in_guide
+    sources: ["00-panduan/panduan-latex.md", "00-common/skripsi-pustaka.sty"]
+  - id: FMT-CITATION-002
+    topic: citation_style
+    stages: [jurnal]
+    requirement: {style: IEEE, processor: Biber, columns: 2}
+    status: template_implementation
+    sources: ["00-common/jurnal.sty", "05-jurnal/jurnal.tex", "05-jurnal/pustaka.bib"]

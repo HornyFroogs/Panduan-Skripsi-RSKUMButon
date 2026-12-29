@@ -16,6 +16,12 @@ Template LaTeX dan Word dengan format yang sudah sesuai pedoman.
 
 Repositori ini berisi pedoman penulisan, formulir, template tiap tahap skripsi, dan contoh yang sudah terisi. Margin, spasi, nomor halaman, daftar isi, dan daftar pustaka diatur otomatis, jadi mahasiswa cukup mengisi teksnya.
 
+## Panduan untuk agen AI
+
+Mulai dari [indeks AI](AI-INDEX.md) dan [instruksi agen](AGENTS.md). Untuk memeriksa naskah, pilih tahap di [panduan bab](ai/CHAPTER-GUIDE.md), lalu gunakan [acuan format](ai/FORMATTING.md) dan [daftar periksa](ai/CHECKLIST.md). Tersedia juga [contoh prompt](ai/prompts/) dan [aturan YAML](ai/rules/).
+
+Gunakan [indeks sumber](ai/SOURCE-INDEX.yaml) dan [urutan prioritas sumber](ai/SOURCE-OF-TRUTH.md). Periksa setiap ketentuan wajib dan nomor halaman langsung di [pedoman resmi](00-pedoman/pedoman.pdf).
+
 ## Pratinjau
 
 | Formulir judul | Proposal | Seminar hasil | Skripsi | Artikel jurnal |
@@ -66,12 +72,20 @@ Bacaan pendukung:
 | `xelatex`, `latexmk`, `biber` | Membuat PDF dan daftar pustaka | `brew install --cask mactex-no-gui` |
 | `python3` | Mengatur data dan peran dosen | Periksa dengan `./menu.sh cek` |
 
-Skrip `menu.sh` dibuat untuk macOS. Pada sistem lain, perintah `buka` tidak tersedia karena memakai `open` milik macOS.
+Untuk Debian atau Ubuntu, pasang paket berikut dari terminal.
+
+```bash
+sudo apt update
+sudo apt install latexmk biber texlive-xetex texlive-latex-extra texlive-bibtex-extra \
+  texlive-publishers texlive-fonts-recommended tex-gyre fonts-texgyre fonts-texgyre-math python3
+```
+
+Jalankan `menu.sh` dengan Bash. Perintah `buka` menggunakan `open` di macOS. Di Linux, buka PDF dari folder hasil.
 
 ### 2. Ambil repositori dan periksa alatnya
 
 ```bash
-git clone https://github.com/randoago/Panduan-Skripsi-RSKUMButon.git
+git clone https://github.com/HornyFroogs/Panduan-Skripsi-RSKUMButon.git
 cd Panduan-Skripsi-RSKUMButon
 ./menu.sh cek
 ```
@@ -201,6 +215,8 @@ Saat membuka berkas Word, pilih **Yes/Ya** ketika diminta memperbarui *field* ag
 ./menu.sh buka proposal     # buka hasilnya
 ```
 
+Perintah `pdf semua` dan `pdf contoh` tetap memproses dokumen berikutnya jika ada kegagalan. Kode keluar bernilai 1 bila ada dokumen yang gagal. PDF lama untuk dokumen tersebut tetap tersedia. Periksa log di `build/` sebelum memakai hasilnya.
+
 > [!NOTE]
 > `./menu.sh bersih` juga menghapus PDF di folder sumber, misalnya `04-skripsi/skripsi.pdf`. Salinan di `00-output/` dan `00-contoh/output/` tetap ada.
 
@@ -274,6 +290,8 @@ Awalan `00` menandai folder pendukung.
 | Kalimat terpotong | Cari tanda `%` tanpa garis miring, lalu ubah menjadi `\%` |
 | Sitasi tampil sebagai `?` atau `[kunci]` | Periksa ejaan kunci di `pustaka.bib`, lalu buat ulang dokumen |
 | Daftar isi di Word kosong | Tekan Ctrl+A, lalu F9 |
+| `xelatex.fmt` tidak ditemukan | Periksa instalasi TeX Live, jalankan `fmtutil-user --byfmt xelatex`, lalu ulangi `./menu.sh cek` |
+| `IEEEtran.cls`, `apa.bbx`, atau `ieee.bbx` tidak ditemukan | Pasang paket penerbit dan bibliografi dari bagian Mulai cepat |
 | `gagal membuat PDF` | Baca `build/<dokumen>-latex.log` |
 
 Daftar yang lebih lengkap ada di [Panduan LaTeX](00-panduan/panduan-latex.md#12-pemecahan-masalah).

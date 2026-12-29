@@ -6,6 +6,11 @@
 \ProvidesPackage{skripsi-pustaka}[2026/11/02 Sitasi dan daftar pustaka APA FT UM Buton]
 \RequirePackage{csquotes}
 \RequirePackage[style=apa,backend=biber,sortcites=true]{biblatex}
+\DeclareLanguageMapping{malay}{indonesian-apa}
+\DeclareLanguageMapping{bahasa}{indonesian-apa}
+\DeclareQuoteAlias{english}{indonesian}
+\DeclareQuoteAlias{english}{malay}
+\DeclareQuoteAlias{english}{bahasa}
 \addbibresource{pustaka.bib}   % dicari lewat BIBINPUTS (latexmkrc) ke 00-common/pustaka.bib
 
 % Daftar pustaka: 1 spasi, baris kedua menjorok 1,27 cm, jarak antarentri 12 pt, tanpa nomor urut

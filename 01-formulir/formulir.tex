@@ -12,6 +12,7 @@
 % ---------- Data dosen & peran (00-common/dosen.tex, 00-common/peran.tex) ----------
 \input{../00-common/dosen}
 \input{../00-common/peran}
+\input{../00-common/data-mahasiswa}
 
 % ---------- Makro yang ikut dibaca pandoc ----------
 \newcommand{\logo}[1]{\includegraphics[width=#1]{../00-gambar/logo-umbuton.png}}
@@ -69,7 +70,7 @@ Keterangan (bila ditolak): ……………………………………………�
 \begin{longtable}{|p{0.466\linewidth}|p{0.466\linewidth}|}
 \hline
 \textbf{Tanda tangan mahasiswa} & \textbf{Tanda tangan calon pembimbing} \\ \hline
-Baubau, ……………… 20…\par\tinggi{1.7}\par(\titik)\par NPM. ……………………… &
+Baubau, ……………… 20…\par\tinggi{1.7}\par(\Isian{\DataNama}{\titik})\par NPM. \Isian{\DataNPM}{………………………} &
 Baubau, ……………… 20…\par\tinggi{1.7}\par(\titik)\par NIDN/NUPTK. ………………… \\ \hline
 \end{longtable}\endgroup
 }
@@ -105,9 +106,9 @@ Baubau, ……………… 20…\par\tinggi{1.7}\par(\titik)\par NIDN/NUPTK. …
 
 \begin{tanpagaris}
 \begin{longtable}{@{}p{0.34\linewidth}p{0.03\linewidth}p{\dimexpr\linewidth-0.34\linewidth-0.03\linewidth-4\tabcolsep\relax}@{}}
-NAMA & : & \titik \\[4pt]
-NPM / ANGKATAN & : & \titik \\[4pt]
-NO. HP / SUREL & : & \titik \\[4pt]
+NAMA & : & \Isian{\DataNama}{\titik} \\[4pt]
+NPM / ANGKATAN & : & \GabungData{\DataNPM}{\DataAngkatan}{\titik} \\[4pt]
+NO. HP / SUREL & : & \GabungData{\DataTelepon}{\DataSurel}{\titik} \\[4pt]
 TANGGAL PENGAJUAN & : & \titik \\
 \end{longtable}
 \end{tanpagaris}
@@ -133,7 +134,7 @@ Pengaju,
 
 ~
 
-(\titik)
+(\Isian{\DataNama}{\titik})
 \end{kanan}
 
 % ============================ USULAN ============================

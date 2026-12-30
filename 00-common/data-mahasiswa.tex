@@ -1,0 +1,15 @@
+% Hanya dipanggil oleh templat kosong. Berkas pribadi tidak dilacak Git.
+\InputIfFileExists{../00-common/identitas.tex}{}{}
+\providecommand*{\DataNama}{}
+\providecommand*{\DataNPM}{}
+\providecommand*{\DataAngkatan}{}
+\providecommand*{\DataJudul}{}
+\providecommand*{\DataArtikel}{}
+\providecommand*{\DataTahun}{}
+\providecommand*{\DataAlamat}{}
+\providecommand*{\DataTelepon}{}
+\providecommand*{\DataSurel}{}
+\newcommand{\Isian}[2]{\ifx#1\empty #2\else #1\fi}
+\newcommand{\GabungData}[3]{%
+  \ifx#1\empty\Isian{#2}{#3}\else #1\ifx#2\empty\else{} / #2\fi\fi}
+\newcommand{\JudulSampul}[1]{\ifx\DataJudul\empty #1\else\MakeUppercase{\DataJudul}\fi}

@@ -1,43 +1,308 @@
 version: 1
-default_stages: [proposal, seminar_hasil, skripsi]
+default_stages:
+- proposal
+- seminar_hasil
+- skripsi
 rules:
-  - id: FMT-PAPER-001
-    topic: paper_size
-    requirement: A4
-    status: documented_in_readme_and_template
-    sources: ["README.md", "00-common/skripsi-bab.sty"]
-  - id: FMT-MARGIN-001
-    topic: margins
-    requirement: {left_cm: 4, top_cm: 4, right_cm: 3, bottom_cm: 3}
-    status: documented_in_readme_and_template
-    sources: ["README.md", "00-common/skripsi-bab.sty"]
-  - id: FMT-FONT-001
-    topic: main_font
-    requirement: {preferred: "Times New Roman", size_pt: 12, fallback: "TeX Gyre Termes"}
-    status: documented_in_readme_and_template
-    sources: ["README.md", "00-common/skripsi.sty"]
-  - id: FMT-SPACING-001
-    topic: line_spacing
-    requirement: {word_description: "1.5", latex_setstretch: 1.43}
-    status: implementation_value_documented
-    sources: ["README.md", "00-common/skripsi-bab.sty"]
-  - id: FMT-INDENT-001
-    topic: paragraph_indent
-    requirement: {first_line_cm: 1}
-    status: verified_against_official_guide
-    pdf_page: 28
-    printed_page: 19
-    section: "3.3"
-    reviewed: "2026-12-29"
-    sources: ["00-pedoman/pedoman.pdf", "README.md", "00-common/skripsi-bab.sty", "00-panduan/panduan-latex.md"]
-  - id: FMT-CITATION-001
-    topic: citation_style
-    requirement: {style: APA, edition: 7, processor: Biber}
-    status: documented_in_guide
-    sources: ["00-panduan/panduan-latex.md", "00-common/skripsi-pustaka.sty"]
-  - id: FMT-CITATION-002
-    topic: citation_style
-    stages: [jurnal]
-    requirement: {style: IEEE, processor: Biber, columns: 2}
-    status: template_implementation
-    sources: ["00-common/jurnal.sty", "05-jurnal/jurnal.tex", "05-jurnal/pustaka.bib"]
+- id: FMT-PAPER-001
+  topic: paper_size
+  requirement: A4
+  status: verified_against_official_guide
+  sources:
+  - 00-pedoman/pedoman.pdf
+  - README.md
+  - 00-common/skripsi-bab.sty
+  pdf_page: 27
+  printed_page: 18
+  section: '3.1'
+  reviewed: '2026-12-30'
+  anchor: HVS ukuran A4
+- id: FMT-MARGIN-001
+  topic: margins
+  requirement:
+    left_cm: 4
+    top_cm: 4
+    right_cm: 3
+    bottom_cm: 3
+  status: verified_against_official_guide
+  sources:
+  - 00-pedoman/pedoman.pdf
+  - README.md
+  - 00-common/skripsi-bab.sty
+  pdf_page: 27
+  printed_page: 18
+  section: '3.1'
+  reviewed: '2026-12-30'
+  anchor: 'sisi kiri: 4 cm'
+- id: FMT-FONT-001
+  topic: main_font
+  requirement:
+    preferred: Times New Roman
+    size_pt: 12
+  status: verified_against_official_guide
+  sources:
+  - 00-pedoman/pedoman.pdf
+  - README.md
+  - 00-common/skripsi.sty
+  implementation:
+    fallback: TeX Gyre Termes
+  pdf_page: 27
+  printed_page: 18
+  section: '3.2'
+  reviewed: '2026-12-30'
+  anchor: Times New Roman
+- id: FMT-SPACING-001
+  topic: line_spacing
+  requirement:
+    body: 1.5
+    abstract: 1
+    references: 1
+  status: verified_against_official_guide
+  sources:
+  - 00-pedoman/pedoman.pdf
+  - README.md
+  - 00-common/skripsi-bab.sty
+  implementation:
+    latex_setstretch: 1.43
+  pdf_page: 28
+  printed_page: 19
+  section: '3.2'
+  reviewed: '2026-12-30'
+  anchor: 1,5 spasi
+- id: FMT-INDENT-001
+  topic: paragraph_indent
+  requirement:
+    first_line_cm: 1
+  status: verified_against_official_guide
+  pdf_page: 28
+  printed_page: 19
+  section: '3.3'
+  reviewed: '2026-12-30'
+  sources:
+  - 00-pedoman/pedoman.pdf
+  - README.md
+  - 00-common/skripsi-bab.sty
+  - 00-panduan/panduan-latex.md
+  anchor: menjorok 1 cm
+- id: FMT-CITATION-001
+  topic: citation_style
+  requirement:
+    style: APA
+    edition: 7
+  status: verified_against_official_guide
+  sources:
+  - 00-pedoman/pedoman.pdf
+  - 00-panduan/panduan-latex.md
+  - 00-common/skripsi-pustaka.sty
+  implementation:
+    processor: Biber
+  pdf_page: 33
+  printed_page: 24
+  section: '3.12'
+  reviewed: '2026-12-30'
+  anchor: APA edisi ke-7
+- id: FMT-CITATION-002
+  topic: citation_style
+  stages:
+  - jurnal
+  requirement:
+    style: IEEE
+    processor: Biber
+    columns: 2
+  status: template_implementation
+  sources:
+  - 00-common/jurnal.sty
+  - 05-jurnal/jurnal.tex
+  - 05-jurnal/pustaka.bib
+- id: TITLE-001
+  topic: title
+  requirement:
+    max_words: 20
+    uppercase: true
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 16
+  printed_page: 7
+  section: 2.1.1
+  reviewed: '2026-12-30'
+  anchor: paling banyak 20 kata
+- id: ABSTRACT-001
+  topic: abstract
+  requirement:
+    max_words: 300
+    paragraphs: 1
+    keywords:
+    - 3
+    - 5
+    citations: false
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 18
+  printed_page: 9
+  section: 2.1.5
+  reviewed: '2026-12-30'
+  anchor: maksimal 300 kata
+- id: PRIOR-WORK-001
+  topic: prior_work
+  requirement:
+    min_studies: 4
+    window_years: 10
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 21
+  printed_page: 12
+  section: 2.2.2.1
+  reviewed: '2026-12-30'
+  anchor: minimal empat penelitian
+- id: HEADINGS-001
+  topic: headings
+  requirement:
+    levels_under_chapter: 3
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 29
+  printed_page: 20
+  section: '3.4'
+  reviewed: '2026-12-30'
+  anchor: tiga tingkat di bawah bab
+- id: PAGINATION-001
+  topic: pagination
+  requirement:
+    preliminary: roman
+    body: arabic
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 29
+  printed_page: 20
+  section: '3.5'
+  reviewed: '2026-12-30'
+  anchor: angka Romawi kecil
+- id: TABLE-001
+  topic: table
+  requirement:
+    caption: above
+    full_grid: true
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 31
+  printed_page: 22
+  section: '3.9'
+  reviewed: '2026-12-30'
+  anchor: di atas tabel
+- id: FIGURE-001
+  topic: figure
+  requirement:
+    caption: below
+    min_print_dpi: 300
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 32
+  printed_page: 23
+  section: '3.10'
+  reviewed: '2026-12-30'
+  anchor: minimal 300 dpi
+- id: LONG-QUOTE-001
+  topic: long_quote
+  requirement:
+    min_words: 40
+    indent_cm: 1.27
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 34
+  printed_page: 25
+  section: 3.12.2
+  reviewed: '2026-12-30'
+  anchor: 40 kata atau lebih
+- id: BIBLIOGRAPHY-001
+  topic: bibliography
+  requirement:
+    hanging_cm: 1.27
+    cited_only: true
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 25
+  printed_page: 16
+  section: 2.3.1
+  reviewed: '2026-12-30'
+  anchor: hanging indent
+- id: FORM-TITLES-001
+  topic: form_titles
+  requirement:
+    count: 3
+    max_words: 20
+  sources:
+  - 00-pedoman/pedoman.pdf
+  stages:
+  - formulir
+  status: verified_against_official_guide
+  pdf_page: 36
+  printed_page: 27
+  section: '4.2'
+  reviewed: '2026-12-30'
+  anchor: tiga usulan judul
+- id: FORM-REFERENCES-001
+  topic: form_references
+  requirement:
+    min_articles_per_title: 10
+  sources:
+  - 00-pedoman/pedoman.pdf
+  stages:
+  - formulir
+  status: verified_against_official_guide
+  pdf_page: 37
+  printed_page: 28
+  section: '4.2'
+  reviewed: '2026-12-30'
+  anchor: minimal 10 artikel
+- id: SIMILARITY-001
+  topic: similarity
+  requirement:
+    threshold: confirm_with_program
+    attach_report: true
+  sources:
+  - 00-pedoman/pedoman.pdf
+  stages:
+  - skripsi
+  status: verified_against_official_guide
+  pdf_page: 35
+  printed_page: 26
+  section: '3.15'
+  reviewed: '2026-12-30'
+  anchor: ditetapkan oleh Program Studi
+- id: INTEGRITY-001
+  topic: integrity
+  requirement:
+    fabrication: false
+  sources:
+  - 00-pedoman/pedoman.pdf
+  status: verified_against_official_guide
+  pdf_page: 15
+  printed_page: 6
+  section: '1.6'
+  reviewed: '2026-12-30'
+  anchor: Data tidak boleh direkayasa
+- id: CONCLUSION-001
+  topic: conclusion
+  requirement:
+    citations: false
+    new_results: false
+  sources:
+  - 00-pedoman/pedoman.pdf
+  stages:
+  - seminar_hasil
+  - skripsi
+  status: verified_against_official_guide
+  pdf_page: 25
+  printed_page: 16
+  section: 2.2.5.1
+  reviewed: '2026-12-30'
+  anchor: tidak memuat sitasi

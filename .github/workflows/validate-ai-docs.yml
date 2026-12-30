@@ -1,16 +1,97 @@
-name: Validate AI documentation
+name: Uji panduan dan rilis
 on:
   push:
-    paths: ["ai/**", "AGENTS.md", "AI-INDEX.md", "scripts/validate_ai_docs.py", ".github/workflows/validate-ai-docs.yml"]
+    branches: ["**"]
   pull_request:
-    paths: ["ai/**", "AGENTS.md", "AI-INDEX.md", "scripts/validate_ai_docs.py", ".github/workflows/validate-ai-docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
-      - run: python -m pip install PyYAML
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
       - run: python scripts/validate_ai_docs.py
+      - run: python scripts/test_agen.py
+      - run: python scripts/build.py paket
+      - run: python scripts/verify.py --paket
+      - if: runner.os != 'Windows'
+        run: bash scripts/test_menu.sh
+
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Pasang XeLaTeX dan Biber
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk biber texlive-xetex texlive-latex-extra texlive-bibtex-extra texlive-publishers texlive-fonts-recommended tex-gyre fonts-texgyre fonts-texgyre-math texlive-pictures texlive-lang-other
+      - name: Siapkan paket dari unduhan asli
+        run: |
+          ./menu.sh cek
+          python scripts/build.py paket
+          python scripts/verify.py --paket
+      - name: Uji semua templat dan contoh dari sumber
+        run: |
+          python scripts/build.py semua
+          python scripts/build.py contoh
+          python scripts/verify.py --build
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-latex
+          path: build/pdf/*.log
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unduhan-rsk
+          path: dist/*.zip
+          if-no-files-found: error
+
+  release:
+    needs: [validate, compile]
+    if: github.repository == 'HornyFroogs/Panduan-Skripsi-RSKUMButon' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    concurrency: release-rsk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/download-artifact@v4
+        with:
+          name: unduhan-rsk
+          path: dist
+      - name: Terbitkan versi baru bila VERSION berubah
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --quiet HEAD^ HEAD -- VERSION; then exit 0; fi
+          version=$(tr -d '\r\n' < VERSION)
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "$version" >/dev/null 2>&1; then exit 0; fi
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt)
+          gh release create "$version" dist/*.zip dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Panduan Skripsi RSK $version" --notes-file RELEASE.md

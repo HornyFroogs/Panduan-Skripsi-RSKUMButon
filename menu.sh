@@ -76,7 +76,7 @@ buat_pdf() {  # $1 = nama dokumen
     gagal "biber tidak ditemukan. Jalankan ./menu.sh cek."
     return 1
   fi
-  ( cd "$ROOT/$dir" && latexmk -xelatex -interaction=nonstopmode -halt-on-error "$b.tex" >"$ROOT/build/$d-latex.log" 2>&1 )
+  ( cd "$ROOT/$dir" && latexmk -g -xelatex -interaction=nonstopmode -halt-on-error "$b.tex" >"$ROOT/build/$d-latex.log" 2>&1 )
   status=$?   # bukan 0 = gagal, walaupun PDF lama masih ada
   if [ $status -eq 0 ] && [ -s "$ROOT/$dir/$b.pdf" ]; then
     mkdir -p "$ROOT/$h" || return 1

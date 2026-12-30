@@ -21,3 +21,8 @@ build/
 
 # pembuat Word (pandoc) tidak dibagikan; hanya LaTeX dan hasil Word yang dipublikasikan
 00-word/
+
+# Data pribadi dan hasil lokal
+/00-common/identitas.tex
+/dist/
+__pycache__/

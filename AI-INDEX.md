@@ -1,6 +1,6 @@
 # AI Index — Panduan Skripsi RSK UM Buton
 
-Start here when using an AI assistant with this repository.
+Mulai dengan [panduan agen](ai/PANDUAN-AGEN.md), [peta 49 halaman](ai/PEDOMAN.md) dan [aturan terstruktur](ai/rules/formatting.yaml).
 
 ## Project
 Program Studi Rekayasa Sistem Komputer, Fakultas Teknik, Universitas Muhammadiyah Buton. Main authoring system: LaTeX, with PDF/DOCX outputs.

@@ -13,14 +13,15 @@
 % Pembimbing otomatis menjadi penulis kedua dan ketiga; atur lewat ./menu.sh peran
 \input{../00-common/dosen}
 \input{../00-common/peran}
+\input{../00-common/data-mahasiswa}
 
 \begin{document}
 
-\title{Judul Artikel dalam Bahasa Indonesia, Ringkas dan Informatif (Maksimal 15 Kata)}
+\title{\Isian{\DataArtikel}{Judul Artikel dalam Bahasa Indonesia, Ringkas dan Informatif (Maksimal 15 Kata)}}
 
 % Tiga kolom penulis: mahasiswa, Pembimbing I, Pembimbing II (nama pembimbing dari peran.tex)
 \author{\tigapenulis
-{\kolompenulis{Nama Mahasiswa}{alamat.surel@contoh.ac.id}}
+{\kolompenulis{\Isian{\DataNama}{Nama Mahasiswa}}{\Isian{\DataSurel}{alamat.surel@contoh.ac.id}}}
 {\kolompenulis{\PembimbingI}{alamat.surel@contoh.ac.id}}
 {\kolompenulis{\PembimbingII}{alamat.surel@contoh.ac.id}}}
 

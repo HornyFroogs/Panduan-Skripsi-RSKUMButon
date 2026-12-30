@@ -6,7 +6,7 @@
 
 **Program Studi Rekayasa Sistem Komputer · Fakultas Teknik**<br>**Universitas Muhammadiyah Buton**
 
-Template LaTeX dan Word dengan format yang sudah sesuai pedoman.
+Templat LaTeX dan Word untuk lima tahap penyusunan skripsi. Artikel jurnal tersedia dalam LaTeX dan PDF.
 
 [Mulai cepat](#mulai-cepat) · [Unduh dokumen](#dokumen) · [Cara menulis](#menulis-isi-skripsi) · [Perintah](#perintah-menush) · [Aturan format](#aturan-format) · [Masalah umum](#masalah-umum)
 
@@ -15,6 +15,16 @@ Template LaTeX dan Word dengan format yang sudah sesuai pedoman.
 ---
 
 Repositori ini berisi pedoman penulisan, formulir, template tiap tahap skripsi, dan contoh yang sudah terisi. Margin, spasi, nomor halaman, daftar isi, dan daftar pustaka diatur otomatis, jadi mahasiswa cukup mengisi teksnya.
+
+## Mulai dari kebutuhan Anda
+
+| Keperluan | Langkah pertama |
+|---|---|
+| Mengisi dokumen di Word | Pilih tahap pada [tabel unduhan](#dokumen). Setelah membuka dokumen, perbarui daftar otomatis dengan Ctrl+A lalu F9 di Word Windows. |
+| Membaca aturan kampus | Cari topik di [peta 49 halaman](ai/PEDOMAN.md) dan buka halaman pedoman yang ditautkan. |
+| Meminta bantuan AI | Ikuti [panduan ChatGPT, Claude, Gemini dan Codex](ai/PANDUAN-AGEN.md) untuk audit, penyusunan bab dan matriks revisi. |
+| Menulis di Overleaf | Pilih arsip satu tahap dari [halaman rilis](https://github.com/HornyFroogs/Panduan-Skripsi-RSKUMButon/releases). Unggah ZIP sebagai proyek, pilih XeLaTeX dan `main.tex`. |
+| Mengompilasi di laptop | Ikuti [pemasangan](#mulai-cepat) dan [petunjuk lintas platform](#kompilasi-lintas-platform). |
 
 ## Panduan untuk agen AI
 
@@ -98,13 +108,56 @@ cd Panduan-Skripsi-RSKUMButon
 
 Hasilnya ada di `00-output/proposal.pdf`. Jalankan `./menu.sh` tanpa tambahan apa pun untuk memakai menu interaktif.
 
+## Kompilasi lintas platform
+
+Gunakan Python 3.10 atau lebih baru dan instalasi TeX Live lengkap dengan XeLaTeX, latexmk, Biber, IEEEtran, biblatex-apa, biblatex-ieee dan TeX Gyre. Pasang Times New Roman dan Arial jika tersedia. Periksa font pada PDF sebelum pengumpulan karena templat memiliki font pengganti.
+
+| Sistem | Contoh perintah dari akar repo |
+|---|---|
+| Windows, PowerShell dengan TeX Live | `py scripts/build.py skripsi` |
+| Linux dengan TeX Live | `python3 scripts/build.py skripsi` |
+| macOS dengan MacTeX | `python3 scripts/build.py skripsi` |
+
+Ganti `skripsi` dengan `formulir`, `proposal`, `seminar-hasil`, `jurnal`, `semua` atau `contoh`. Perintah Python bekerja dalam salinan sementara dan menyimpan PDF serta log di `build/pdf/`. Gunakan cara ini untuk menulis dokumen pribadi. Jalur Python menyertakan berkas bab, pustaka serta gambar PNG, JPEG dan PDF di `00-gambar/`. Untuk struktur kustom, sesuaikan fungsi `project` atau kompilasi langsung dari folder tahap.
+
+### Identitas mahasiswa
+
+Salin [identitas.contoh.tex](00-common/identitas.contoh.tex) menjadi `00-common/identitas.tex`. Di paket Overleaf, edit `identitas.tex` di akar proyek. Isi pasangan kurung terakhir pada setiap baris yang diperlukan.
+
+```latex
+\\newcommand*{\\DataNama}{Nama lengkap Anda}
+\\newcommand*{\\DataNPM}{Nomor mahasiswa Anda}
+\\newcommand*{\\DataJudul}{Judul penelitian Anda}
+\\newcommand*{\\DataTahun}{2026}
+```
+
+Nilai kosong mempertahankan isian templat. Formulir menggunakan identitas dan kontak mahasiswa. Tiga usulan judul tetap diisi masing-masing. Artikel memakai `DataArtikel`, nama dan surel. Peran dosen dikelola terpisah. Contoh terisi serta dokumen Word tidak berubah otomatis. Jika menambah berkas identitas setelah kompilasi pertama, lakukan kompilasi penuh.
+
+Berkas identitas pribadi dan folder `build/` diabaikan Git. Perintah `./menu.sh pdf` juga memperbarui PDF yang dilacak Git. Jangan unggah PDF, log atau naskah berisi data pribadi ke repositori publik.
+
+### Pemeriksaan dan penerbitan
+
+Jalankan perintah berikut dalam salinan bersih tanpa berkas identitas pribadi. Ganti `python3` dengan `py` di Windows.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 scripts/validate_ai_docs.py
+python3 scripts/test_agen.py
+python3 scripts/build.py paket
+python3 scripts/build.py semua
+python3 scripts/build.py contoh
+python3 scripts/verify.py --build --paket
+```
+
+`dist/Dokumen-RSK.zip` mengemas unduhan yang tersimpan di repo. Lima arsip `Overleaf-*.zip` berisi sumber yang bisa dikompilasi terpisah. Rilis memakai dokumen yang telah ditinjau agar perubahan font di mesin kompilasi tidak diam-diam menggantikan berkas unduhan. Jika ada perubahan visual, periksa dan perbarui unduhan sebelum menaikkan versi.
+
 ## Menulis isi skripsi
 
 Contoh di bawah memakai skripsi. Proposal dan seminar hasil bekerja dengan cara yang sama.
 
 ### 1. Isi data diri dan judul
 
-Judul, nama, NPM, dan tahun diketik langsung di berkas halaman depan:
+Gunakan berkas identitas bersama di atas. Jika memilih pengisian manual, biarkan konfigurasi kosong dan sunting isian di berkas berikut.
 
 | Berkas di `04-skripsi/bab/` | Yang diisi |
 | --- | --- |

@@ -56,6 +56,8 @@ Periksa program, format XeLaTeX, dan paket yang dibutuhkan dengan perintah berik
 
 Font **Times New Roman** dipakai bila tersedia; jika tidak, otomatis diganti *TeX Gyre Termes* yang bentuknya serupa.
 
+Untuk Windows, Overleaf, kompilasi dalam folder sementara serta pengisian identitas bersama, lihat [kompilasi lintas platform](../README.md#kompilasi-lintas-platform).
+
 # 3. Cara membuat PDF
 
 ## Lewat menu (disarankan)

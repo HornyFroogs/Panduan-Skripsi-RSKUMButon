@@ -10,7 +10,9 @@ sources:
     path: "00-pedoman/pedoman.pdf"
     type: official_guideline
     authority: highest
-    status: partially_verified
+    status: all_pages_indexed
+    pages: 49
+    sha256: 3950e934d3c4f976148f39046803750ad185f99f9964d54211ad043e7a58e075
     use_for: [academic_requirements, document_structure, official_formatting]
   - id: README
     path: "README.md"
@@ -68,4 +70,12 @@ sources:
   - id: BUILD
     path: "menu.sh"
     type: build_script
+    status: indexed
+  - id: PAGE-MAP
+    path: "ai/PEDOMAN.md"
+    type: derived_index
+    status: reviewed
+  - id: IDENTITY
+    path: "00-common/identitas.contoh.tex"
+    type: template_implementation
     status: indexed

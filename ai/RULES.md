@@ -1,5 +1,7 @@
 # Writing Rules — Repository Summary
 
+See [verified rules](rules/formatting.yaml) and the [page map](PEDOMAN.md). The table below describes repository settings. Journal conventions are template-specific.
+
 This is an index of statements documented in repository files, not a substitute for the official guideline.
 
 | Topic | Recorded value | Status |

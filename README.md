@@ -131,7 +131,7 @@ Salin [identitas.contoh.tex](00-common/identitas.contoh.tex) menjadi `00-common/
 \\newcommand*{\\DataTahun}{2026}
 ```
 
-Nilai kosong mempertahankan isian templat. Formulir menggunakan identitas dan kontak mahasiswa. Tiga usulan judul tetap diisi masing-masing. Artikel memakai `DataArtikel`, nama dan surel. Peran dosen dikelola terpisah. Contoh terisi serta dokumen Word tidak berubah otomatis. Jika menambah berkas identitas setelah kompilasi pertama, lakukan kompilasi penuh.
+Nilai kosong mempertahankan isian templat. Formulir menggunakan identitas dan kontak mahasiswa. Tiga usulan judul tetap diisi masing-masing. Tahun pada jadwal penelitian proposal diisi terpisah karena dapat berbeda dari tahun sampul. Artikel memakai `DataArtikel`, nama dan surel. Peran dosen dikelola terpisah. Contoh terisi serta dokumen Word tidak berubah otomatis. Jika menambah berkas identitas setelah kompilasi pertama, lakukan kompilasi penuh.
 
 Berkas identitas pribadi dan folder `build/` diabaikan Git. Perintah `./menu.sh pdf` juga memperbarui PDF yang dilacak Git. Jangan unggah PDF, log atau naskah berisi data pribadi ke repositori publik.
 
@@ -150,6 +150,8 @@ python3 scripts/verify.py --build --paket
 ```
 
 `dist/Dokumen-RSK.zip` mengemas unduhan yang tersimpan di repo. Lima arsip `Overleaf-*.zip` berisi sumber yang bisa dikompilasi terpisah. Rilis memakai dokumen yang telah ditinjau agar perubahan font di mesin kompilasi tidak diam-diam menggantikan berkas unduhan. Jika ada perubahan visual, periksa dan perbarui unduhan sebelum menaikkan versi.
+
+GitHub Actions menguji dokumen, agen, menu, semua kompilasi dan paket pada Ubuntu sebelum menerbitkan versi. Pemeriksaan kompatibilitas Python di Windows dan macOS berjalan terpisah. Di cabang utama, perubahan pada `VERSION` atau alur penerbitan memicu rilis bila nomor versi belum ada. Rilis yang sudah ada tidak ditimpa.
 
 ## Menulis isi skripsi
 
